@@ -1,0 +1,532 @@
+﻿{
+    "id":  "cmvscgc990005vyq0p1lg9ypp",
+    "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+    "workflowId":  "cmvscagdi0005vy249v2fdb9v",
+    "trigger":  "CEO_CHAT_COMMAND",
+    "input":  {
+                  "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval.",
+                  "planSummary":  "Two-week marketing campaign package for Code Zone Plus targeting Egypt and the Gulf.",
+                  "requestedById":  "cmvs2mg4i000evybwn1usxin4",
+                  "correctionRounds":  0
+              },
+    "steps":  [
+                  {
+                      "at":  "2026-10-28T16:43:53.225Z",
+                      "step":  "PLAN_ACCEPTED",
+                      "detail":  "Plan source=FALLBACK_TEMPLATE, 7 tasks",
+                      "status":  "SUCCEEDED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:43:53.637Z",
+                      "step":  "market_research",
+                      "detail":  "PROVIDER_QUOTA_EXHAUSTED: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.de",
+                      "status":  "RETRY_SCHEDULED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:04.491Z",
+                      "step":  "market_research",
+                      "detail":  "PROVIDER_QUOTA_EXHAUSTED: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.de",
+                      "status":  "RETRY_SCHEDULED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.119Z",
+                      "step":  "market_research",
+                      "detail":  "PROVIDER_QUOTA_EXHAUSTED: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.de",
+                      "status":  "FAILED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.136Z",
+                      "step":  "campaign_strategy",
+                      "detail":  "dependency-failure",
+                      "status":  "CANCELLED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.150Z",
+                      "step":  "copywriting",
+                      "detail":  "dependency-failure",
+                      "status":  "CANCELLED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.162Z",
+                      "step":  "content_sync",
+                      "detail":  "dependency-failure",
+                      "status":  "CANCELLED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.170Z",
+                      "step":  "creative_specs",
+                      "detail":  "dependency-failure",
+                      "status":  "CANCELLED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.180Z",
+                      "step":  "quality_review",
+                      "detail":  "dependency-failure",
+                      "status":  "CANCELLED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.192Z",
+                      "step":  "creative_render",
+                      "detail":  "dependency-failure",
+                      "status":  "CANCELLED"
+                  },
+                  {
+                      "at":  "2026-10-28T16:44:40.202Z",
+                      "step":  "RUN_FINALIZED",
+                      "detail":  "0 succeeded, 0 blocked, 0 need review, 7 failed",
+                      "status":  "FAILED"
+                  }
+              ],
+    "status":  "FAILED",
+    "error":  "Tasks failed/cancelled: campaign_strategy, content_sync, copywriting, creative_render, creative_specs, market_research, quality_review",
+    "idempotencyKey":  "ceo-cmd-proof-001",
+    "planVersion":  1,
+    "planSnapshot":  {
+                         "goal":  "Two-week marketing campaign package for Code Zone Plus targeting Egypt and the Gulf.",
+                         "tasks":  [
+                                       {
+                                           "input":  {
+                                                         "brand":  "Code Zone Plus",
+                                                         "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval.",
+                                                         "targetRegion":  "Egypt and Gulf (Saudi Arabia, UAE)"
+                                                     },
+                                           "title":  "B2B Audience \u0026 Competitor Market Research",
+                                           "taskKey":  "market_research",
+                                           "toolKey":  "research_retrieval",
+                                           "agentKey":  "market-research",
+                                           "dependsOn":  [
+
+                                                         ],
+                                           "riskCategory":  "INTERNAL_SAFE",
+                                           "reviewCriteria":  "Completeness of B2B ICPs and regional relevance.",
+                                           "completionCriteria":  "Grounded audience personas, regional pain points, and messaging differentiators delivered."
+                                       },
+                                       {
+                                           "input":  {
+                                                         "brand":  "Code Zone Plus",
+                                                         "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval.",
+                                                         "currency":  "EGP",
+                                                         "budgetMinor":  5000000,
+                                                         "durationDays":  14
+                                                     },
+                                           "title":  "14-Day Strategic Campaign \u0026 Channel Architecture",
+                                           "taskKey":  "campaign_strategy",
+                                           "toolKey":  "campaign_planner",
+                                           "agentKey":  "marketing-agent",
+                                           "dependsOn":  [
+                                                             "market_research"
+                                                         ],
+                                           "riskCategory":  "INTERNAL_SAFE",
+                                           "reviewCriteria":  "Realism of budget allocation and funnel progression.",
+                                           "completionCriteria":  "Full chronological 2-week schedule with channel budget split and KPI targets."
+                                       },
+                                       {
+                                           "input":  {
+                                                         "tone":  "Authoritative, innovative, ROI-focused B2B tech leader",
+                                                         "brand":  "Code Zone Plus",
+                                                         "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval."
+                                                     },
+                                           "title":  "Bilingual Copywriting Package (Arabic \u0026 English)",
+                                           "taskKey":  "copywriting",
+                                           "toolKey":  "copywriting_brief",
+                                           "agentKey":  "marketing-agent",
+                                           "dependsOn":  [
+                                                             "campaign_strategy"
+                                                         ],
+                                           "riskCategory":  "INTERNAL_SAFE",
+                                           "reviewCriteria":  "Brand voice adherence, dual-language fidelity, and CTA clarity.",
+                                           "completionCriteria":  "Ad copies, LinkedIn thought leadership, and cold outreach sequence written in Arabic and English."
+                                       },
+                                       {
+                                           "input":  {
+                                                         "brand":  "Code Zone Plus"
+                                                     },
+                                           "title":  "Visual Creative Asset Specifications \u0026 Art Direction",
+                                           "taskKey":  "creative_specs",
+                                           "toolKey":  "creative_asset_spec",
+                                           "agentKey":  "marketing-agent",
+                                           "dependsOn":  [
+                                                             "copywriting"
+                                                         ],
+                                           "riskCategory":  "INTERNAL_SAFE",
+                                           "reviewCriteria":  "Clear typography, color palette, and layout directives for visual designers.",
+                                           "completionCriteria":  "Production-ready creative briefs, carousel storyboards, and visual direction."
+                                       },
+                                       {
+                                           "input":  {
+                                                         "brand":  "Code Zone Plus"
+                                                     },
+                                           "title":  "Asset Rendering \u0026 Media Synthesis",
+                                           "taskKey":  "creative_render",
+                                           "toolKey":  "image_generator",
+                                           "agentKey":  "marketing-agent",
+                                           "dependsOn":  [
+                                                             "creative_specs"
+                                                         ],
+                                           "riskCategory":  "INTERNAL_SAFE",
+                                           "reviewCriteria":  "Honest provider status reporting with zero simulated files.",
+                                           "completionCriteria":  "Render assets or accurately report provider availability without fabricating output."
+                                       },
+                                       {
+                                           "input":  {
+                                                         "brand":  "Code Zone Plus"
+                                                     },
+                                           "title":  "Stage Draft Content to Database",
+                                           "taskKey":  "content_sync",
+                                           "toolKey":  "marketing_content_sync",
+                                           "agentKey":  "marketing-agent",
+                                           "dependsOn":  [
+                                                             "copywriting"
+                                                         ],
+                                           "riskCategory":  "INTERNAL_BUSINESS_IMPACT",
+                                           "reviewCriteria":  "Ensure zero items are published externally before CEO approval.",
+                                           "completionCriteria":  "All campaign content items persisted in PostgreSQL with IN_REVIEW status."
+                                       },
+                                       {
+                                           "input":  {
+                                                         "brand":  "Code Zone Plus"
+                                                     },
+                                           "title":  "Automated Multi-Point Quality \u0026 Compliance Audit",
+                                           "taskKey":  "quality_review",
+                                           "toolKey":  "quality_review",
+                                           "agentKey":  "qa-agent",
+                                           "dependsOn":  [
+                                                             "copywriting",
+                                                             "creative_specs",
+                                                             "creative_render",
+                                                             "content_sync"
+                                                         ],
+                                           "riskCategory":  "INTERNAL_SAFE",
+                                           "reviewCriteria":  "Audit score \u003e= 80/100 and absence of high-risk policy flags.",
+                                           "completionCriteria":  "Multi-point automated audit report scoring 0-100 with actionable feedback."
+                                       }
+                                   ],
+                         "source":  "FALLBACK_TEMPLATE",
+                         "assumptions":  [
+                                             "Audience covers B2B enterprise tech leaders and SMEs in Egypt, Saudi Arabia, and UAE.",
+                                             "Primary channels: LinkedIn, Meta Ads, and direct executive cold outreach.",
+                                             "External publication and ad spend will remain completely blocked until CEO approval."
+                                         ],
+                         "targetBrand":  "Code Zone Plus",
+                         "deliverables":  [
+                                              "Audience \u0026 Market Research Report (Markdown)",
+                                              "14-Day Strategic Campaign Plan (Markdown)",
+                                              "Bilingual Arabic/English Copywriting Package (Markdown \u0026 JSON)",
+                                              "Creative Visual Asset Storyboards \u0026 Specifications (Markdown)",
+                                              "Creative Rendering Status Report",
+                                              "Staged Content Items in PostgreSQL (IN_REVIEW status)",
+                                              "Automated Multi-Point Quality Audit Report",
+                                              "Executive CEO Approval Package"
+                                          ],
+                         "plannerNotes":  [
+                                              "Planner fell back to the verified campaign template because Gemini planning was unavailable or returned invalid output (PROVIDER_QUOTA_EXHAUSTED: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n).",
+                                              "Fallback template applied. Reason: PROVIDER_QUOTA_EXHAUSTED: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n"
+                                          ],
+                         "targetRegion":  "Egypt and the Gulf (KSA, UAE)",
+                         "durationWeeks":  2,
+                         "estimatedCost":  {
+                                               "note":  "Fallback template consumed no provider tokens. Task-level costs are recorded from actual provider usage per task.",
+                                               "model":  "gemini-3.5-flash",
+                                               "provider":  "gemini"
+                                           },
+                         "externalActions":  [
+                                                 "Live ad deployment on Meta/Google Ads platforms",
+                                                 "Direct LinkedIn publishing to company page",
+                                                 "Sending automated cold emails via external mail servers"
+                                             ],
+                         "approvalRequired":  true
+                     },
+    "plannerSource":  "FALLBACK_TEMPLATE",
+    "pausedAt":  null,
+    "pauseReason":  null,
+    "startedAt":  "2026-10-28T16:43:53.229Z",
+    "finishedAt":  "2026-10-28T16:44:40.202Z",
+    "tasks":  [
+                  {
+                      "id":  "cmvscgc9m0007vyq05rrhtsu5",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "market_research",
+                      "title":  "B2B Audience \u0026 Competitor Market Research",
+                      "agentKey":  "market-research",
+                      "toolKey":  "research_retrieval",
+                      "status":  "FAILED",
+                      "dependsOn":  [
+
+                                    ],
+                      "input":  {
+                                    "brand":  "Code Zone Plus",
+                                    "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval.",
+                                    "targetRegion":  "Egypt and Gulf (Saudi Arabia, UAE)"
+                                },
+                      "output":  {
+
+                                 },
+                      "artifacts":  [
+
+                                    ],
+                      "error":  "PROVIDER_QUOTA_EXHAUSTED: {\"error\":{\"code\":429,\"message\":\"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://ai.google.dev/gemini-api/docs/rate-limits.\\nPlease retry in 14h15m19.189957083s.\",\"status\":\"RESOURCE_EXHAUSTED\",\"details\":[{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://ai.google.dev/gemini-api/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://ai.google.dev/gemini-api",
+                      "retryCount":  3,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_SAFE",
+                      "toolPermissions":  [
+                                              "ai:execute",
+                                              "knowledge:read"
+                                          ],
+                      "completionCriteria":  "Grounded audience personas, regional pain points, and messaging differentiators delivered.",
+                      "reviewCriteria":  "Completeness of B2B ICPs and regional relevance.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  "2026-10-28T16:44:39.435Z",
+                      "finishedAt":  "2026-10-28T16:44:40.108Z",
+                      "latencyMs":  661,
+                      "usage":  {
+
+                                },
+                      "createdAt":  "2026-10-28T16:43:53.242Z",
+                      "updatedAt":  "2026-10-28T16:44:40.110Z"
+                  },
+                  {
+                      "id":  "cmvscgc9r0009vyq01hd63fy2",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "campaign_strategy",
+                      "title":  "14-Day Strategic Campaign \u0026 Channel Architecture",
+                      "agentKey":  "marketing-agent",
+                      "toolKey":  "campaign_planner",
+                      "status":  "CANCELLED",
+                      "dependsOn":  [
+                                        "market_research"
+                                    ],
+                      "input":  {
+                                    "brand":  "Code Zone Plus",
+                                    "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval.",
+                                    "currency":  "EGP",
+                                    "budgetMinor":  5000000,
+                                    "durationDays":  14
+                                },
+                      "output":  null,
+                      "artifacts":  null,
+                      "error":  "Prerequisite failed: market_research",
+                      "retryCount":  0,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_SAFE",
+                      "toolPermissions":  [
+                                              "ai:execute",
+                                              "marketing:write"
+                                          ],
+                      "completionCriteria":  "Full chronological 2-week schedule with channel budget split and KPI targets.",
+                      "reviewCriteria":  "Realism of budget allocation and funnel progression.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  null,
+                      "finishedAt":  null,
+                      "latencyMs":  null,
+                      "usage":  null,
+                      "createdAt":  "2026-10-28T16:43:53.247Z",
+                      "updatedAt":  "2026-10-28T16:44:40.131Z"
+                  },
+                  {
+                      "id":  "cmvscgc9u000bvyq01eryhyml",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "copywriting",
+                      "title":  "Bilingual Copywriting Package (Arabic \u0026 English)",
+                      "agentKey":  "marketing-agent",
+                      "toolKey":  "copywriting_brief",
+                      "status":  "CANCELLED",
+                      "dependsOn":  [
+                                        "campaign_strategy"
+                                    ],
+                      "input":  {
+                                    "tone":  "Authoritative, innovative, ROI-focused B2B tech leader",
+                                    "brand":  "Code Zone Plus",
+                                    "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval."
+                                },
+                      "output":  null,
+                      "artifacts":  null,
+                      "error":  "Prerequisite failed: campaign_strategy",
+                      "retryCount":  0,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_SAFE",
+                      "toolPermissions":  [
+                                              "ai:execute",
+                                              "marketing:write"
+                                          ],
+                      "completionCriteria":  "Ad copies, LinkedIn thought leadership, and cold outreach sequence written in Arabic and English.",
+                      "reviewCriteria":  "Brand voice adherence, dual-language fidelity, and CTA clarity.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  null,
+                      "finishedAt":  null,
+                      "latencyMs":  null,
+                      "usage":  null,
+                      "createdAt":  "2026-10-28T16:43:53.250Z",
+                      "updatedAt":  "2026-10-28T16:44:40.145Z"
+                  },
+                  {
+                      "id":  "cmvscgc9y000dvyq04ohoqs4g",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "creative_specs",
+                      "title":  "Visual Creative Asset Specifications \u0026 Art Direction",
+                      "agentKey":  "marketing-agent",
+                      "toolKey":  "creative_asset_spec",
+                      "status":  "CANCELLED",
+                      "dependsOn":  [
+                                        "copywriting"
+                                    ],
+                      "input":  {
+                                    "brand":  "Code Zone Plus"
+                                },
+                      "output":  null,
+                      "artifacts":  null,
+                      "error":  "Prerequisite failed: copywriting",
+                      "retryCount":  0,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_SAFE",
+                      "toolPermissions":  [
+                                              "ai:execute"
+                                          ],
+                      "completionCriteria":  "Production-ready creative briefs, carousel storyboards, and visual direction.",
+                      "reviewCriteria":  "Clear typography, color palette, and layout directives for visual designers.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  null,
+                      "finishedAt":  null,
+                      "latencyMs":  null,
+                      "usage":  null,
+                      "createdAt":  "2026-10-28T16:43:53.254Z",
+                      "updatedAt":  "2026-10-28T16:44:40.166Z"
+                  },
+                  {
+                      "id":  "cmvscgca0000fvyq0zhbdbyx5",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "creative_render",
+                      "title":  "Asset Rendering \u0026 Media Synthesis",
+                      "agentKey":  "marketing-agent",
+                      "toolKey":  "image_generator",
+                      "status":  "CANCELLED",
+                      "dependsOn":  [
+                                        "creative_specs"
+                                    ],
+                      "input":  {
+                                    "brand":  "Code Zone Plus"
+                                },
+                      "output":  null,
+                      "artifacts":  null,
+                      "error":  "Prerequisite failed: creative_specs",
+                      "retryCount":  0,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_SAFE",
+                      "toolPermissions":  [
+                                              "ai:image"
+                                          ],
+                      "completionCriteria":  "Render assets or accurately report provider availability without fabricating output.",
+                      "reviewCriteria":  "Honest provider status reporting with zero simulated files.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  null,
+                      "finishedAt":  null,
+                      "latencyMs":  null,
+                      "usage":  null,
+                      "createdAt":  "2026-10-28T16:43:53.256Z",
+                      "updatedAt":  "2026-10-28T16:44:40.188Z"
+                  },
+                  {
+                      "id":  "cmvscgca2000hvyq0rmuca371",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "content_sync",
+                      "title":  "Stage Draft Content to Database",
+                      "agentKey":  "marketing-agent",
+                      "toolKey":  "marketing_content_sync",
+                      "status":  "CANCELLED",
+                      "dependsOn":  [
+                                        "copywriting"
+                                    ],
+                      "input":  {
+                                    "brand":  "Code Zone Plus"
+                                },
+                      "output":  null,
+                      "artifacts":  null,
+                      "error":  "Prerequisite failed: copywriting",
+                      "retryCount":  0,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_BUSINESS_IMPACT",
+                      "toolPermissions":  [
+                                              "marketing:write"
+                                          ],
+                      "completionCriteria":  "All campaign content items persisted in PostgreSQL with IN_REVIEW status.",
+                      "reviewCriteria":  "Ensure zero items are published externally before CEO approval.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  null,
+                      "finishedAt":  null,
+                      "latencyMs":  null,
+                      "usage":  null,
+                      "createdAt":  "2026-10-28T16:43:53.258Z",
+                      "updatedAt":  "2026-10-28T16:44:40.159Z"
+                  },
+                  {
+                      "id":  "cmvscgca4000jvyq06pkeie7o",
+                      "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                      "workflowRunId":  "cmvscgc990005vyq0p1lg9ypp",
+                      "taskKey":  "quality_review",
+                      "title":  "Automated Multi-Point Quality \u0026 Compliance Audit",
+                      "agentKey":  "qa-agent",
+                      "toolKey":  "quality_review",
+                      "status":  "CANCELLED",
+                      "dependsOn":  [
+                                        "copywriting",
+                                        "creative_specs",
+                                        "creative_render",
+                                        "content_sync"
+                                    ],
+                      "input":  {
+                                    "brand":  "Code Zone Plus"
+                                },
+                      "output":  null,
+                      "artifacts":  null,
+                      "error":  "Prerequisite failed: copywriting",
+                      "retryCount":  0,
+                      "maxRetries":  2,
+                      "riskCategory":  "INTERNAL_SAFE",
+                      "toolPermissions":  [
+                                              "ai:execute",
+                                              "knowledge:read"
+                                          ],
+                      "completionCriteria":  "Multi-point automated audit report scoring 0-100 with actionable feedback.",
+                      "reviewCriteria":  "Audit score \u003e= 80/100 and absence of high-risk policy flags.",
+                      "nextAttemptAt":  null,
+                      "timeoutMs":  120000,
+                      "leaseOwner":  null,
+                      "leaseExpiresAt":  null,
+                      "startedAt":  null,
+                      "finishedAt":  null,
+                      "latencyMs":  null,
+                      "usage":  null,
+                      "createdAt":  "2026-10-28T16:43:53.260Z",
+                      "updatedAt":  "2026-10-28T16:44:40.176Z"
+                  }
+              ],
+    "artifacts":  [
+
+                  ],
+    "approvals":  [
+
+                  ]
+}

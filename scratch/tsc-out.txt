@@ -1,0 +1,4 @@
+﻿src/modules/workflows/workflow-engine.service.ts(412,23): error TS2339: Property 'tasks' does not exist on type '{ error: string | null; id: string; organizationId: string; status: WorkflowRunStatus; workflowId: string; trigger: string; input: JsonValue; steps: JsonValue; ... 7 more ...; finishedAt: Date | null; }'.
+src/modules/workflows/workflow-engine.service.ts(413,32): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/modules/workflows/workflow-engine.service.ts(421,18): error TS7006: Parameter 't' implicitly has an 'any' type.
+src/modules/workflows/workflow-engine.service.ts(422,15): error TS7006: Parameter 't' implicitly has an 'any' type.

@@ -1,0 +1,591 @@
+﻿{
+    "ok":  true,
+    "data":  {
+                 "workflowRun":  {
+                                     "id":  "cmvscbgwl0007vy247m11b8wb",
+                                     "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                     "workflowId":  "cmvscagdi0005vy249v2fdb9v",
+                                     "trigger":  "CEO_CHAT_COMMAND",
+                                     "input":  {
+                                                   "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience, develop the strategy, create the content, generate the required creative assets, review everything, and prepare it for my approval.",
+                                                   "planSummary":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf, including audience research, strategy development, content creation, creative asset generation, quality review, and final preparation for CEO approval.",
+                                                   "requestedById":  "cmvs2mg4i000evybwn1usxin4",
+                                                   "correctionRounds":  0
+                                               },
+                                     "steps":  [
+                                                   {
+                                                       "at":  "2026-10-28T16:40:05.966Z",
+                                                       "step":  "PLAN_ACCEPTED",
+                                                       "detail":  "Plan source=GEMINI, 7 tasks",
+                                                       "status":  "SUCCEEDED"
+                                                   }
+                                               ],
+                                     "status":  "RUNNING",
+                                     "error":  null,
+                                     "idempotencyKey":  null,
+                                     "planVersion":  1,
+                                     "planSnapshot":  {
+                                                          "goal":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf, including audience research, strategy development, content creation, creative asset generation, quality review, and final preparation for CEO approval.",
+                                                          "tasks":  [
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience."
+                                                                                      },
+                                                                            "title":  "Research Audience for Egypt and the Gulf",
+                                                                            "taskKey":  "task_research_01",
+                                                                            "toolKey":  "research_retrieval",
+                                                                            "agentKey":  "market-research",
+                                                                            "dependsOn":  [
+
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_SAFE",
+                                                                            "reviewCriteria":  "Data accuracy and relevance to the Egyptian and Gulf tech markets.",
+                                                                            "completionCriteria":  "Comprehensive audience research report detailing regional preferences and pain points for Code Zone Plus."
+                                                                        },
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Develop the strategy."
+                                                                                      },
+                                                                            "title":  "Develop Campaign Strategy and Plan",
+                                                                            "taskKey":  "task_strategy_02",
+                                                                            "toolKey":  "campaign_planner",
+                                                                            "agentKey":  "marketing-agent",
+                                                                            "dependsOn":  [
+                                                                                              "task_research_01"
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_SAFE",
+                                                                            "reviewCriteria":  "Alignment with audience research and campaign objectives.",
+                                                                            "completionCriteria":  "Two-week campaign strategy roadmap outlining channels, messaging, and timelines."
+                                                                        },
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Create the content."
+                                                                                      },
+                                                                            "title":  "Create Campaign Content and Copywriting Brief",
+                                                                            "taskKey":  "task_content_03",
+                                                                            "toolKey":  "copywriting_brief",
+                                                                            "agentKey":  "marketing-agent",
+                                                                            "dependsOn":  [
+                                                                                              "task_strategy_02"
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_SAFE",
+                                                                            "reviewCriteria":  "Clarity, tone consistency, and cultural appropriateness for Egypt and the Gulf.",
+                                                                            "completionCriteria":  "Complete copywriting brief and messaging assets for the two-week campaign."
+                                                                        },
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Create required creative asset specifications."
+                                                                                      },
+                                                                            "title":  "Specify Creative Assets",
+                                                                            "taskKey":  "task_creative_spec_04",
+                                                                            "toolKey":  "creative_asset_spec",
+                                                                            "agentKey":  "marketing-agent",
+                                                                            "dependsOn":  [
+                                                                                              "task_content_03"
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_SAFE",
+                                                                            "reviewCriteria":  "Technical feasibility and alignment with brand guidelines.",
+                                                                            "completionCriteria":  "Detailed specifications for all visual assets required in the campaign."
+                                                                        },
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Generate the required creative assets."
+                                                                                      },
+                                                                            "title":  "Generate Creative Visual Assets",
+                                                                            "taskKey":  "task_image_gen_05",
+                                                                            "toolKey":  "image_generator",
+                                                                            "agentKey":  "marketing-agent",
+                                                                            "dependsOn":  [
+                                                                                              "task_creative_spec_04"
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_SAFE",
+                                                                            "reviewCriteria":  "Visual quality and adherence to asset specifications.",
+                                                                            "completionCriteria":  "Generated image assets matching creative specifications."
+                                                                        },
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Review everything."
+                                                                                      },
+                                                                            "title":  "Quality Review of All Campaign Materials",
+                                                                            "taskKey":  "task_review_06",
+                                                                            "toolKey":  "quality_review",
+                                                                            "agentKey":  "qa-agent",
+                                                                            "dependsOn":  [
+                                                                                              "task_research_01",
+                                                                                              "task_strategy_02",
+                                                                                              "task_content_03",
+                                                                                              "task_creative_spec_04",
+                                                                                              "task_image_gen_05"
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_SAFE",
+                                                                            "reviewCriteria":  "Thoroughness of QA checks and readiness for stakeholder presentation.",
+                                                                            "completionCriteria":  "Comprehensive quality review report covering research, strategy, copy, and visuals."
+                                                                        },
+                                                                        {
+                                                                            "input":  {
+                                                                                          "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Prepare it for my approval."
+                                                                                      },
+                                                                            "title":  "Sync Marketing Content for CEO Approval",
+                                                                            "taskKey":  "task_sync_07",
+                                                                            "toolKey":  "marketing_content_sync",
+                                                                            "agentKey":  "marketing-agent",
+                                                                            "dependsOn":  [
+                                                                                              "task_review_06"
+                                                                                          ],
+                                                                            "riskCategory":  "INTERNAL_CHANGE",
+                                                                            "reviewCriteria":  "Completeness of the final campaign package.",
+                                                                            "completionCriteria":  "All campaign deliverables synced and packaged for CEO review and final sign-off."
+                                                                        }
+                                                                    ],
+                                                          "source":  "GEMINI",
+                                                          "assumptions":  [
+                                                                              "Target audience consists of software development clients and tech enterprises in Egypt and GCC countries.",
+                                                                              "Brand voice is professional, innovative, and authoritative."
+                                                                          ],
+                                                          "targetBrand":  "Code Zone Plus",
+                                                          "deliverables":  [
+                                                                               "Audience Research Report",
+                                                                               "Campaign Strategy \u0026 Plan",
+                                                                               "Copywriting Brief \u0026 Content Assets",
+                                                                               "Creative Asset Specifications \u0026 Images",
+                                                                               "Quality Review Report"
+                                                                           ],
+                                                          "plannerNotes":  [
+
+                                                                           ],
+                                                          "targetRegion":  "Egypt and the Gulf",
+                                                          "durationWeeks":  2,
+                                                          "estimatedCost":  {
+                                                                                "note":  "Cost reflects ACTUAL planner API usage only. Task-level provider costs are recorded per completed task; forward cost estimates are not reliably published by the provider.",
+                                                                                "model":  "gemini-3.5-flash-lite",
+                                                                                "provider":  "gemini",
+                                                                                "plannerActualTokens":  1888,
+                                                                                "plannerActualCostUsd":  0.0004
+                                                                            },
+                                                          "externalActions":  [
+
+                                                                              ],
+                                                          "approvalRequired":  true
+                                                      },
+                                     "plannerSource":  "GEMINI",
+                                     "pausedAt":  null,
+                                     "pauseReason":  null,
+                                     "startedAt":  "2026-10-28T16:40:05.973Z",
+                                     "finishedAt":  null,
+                                     "tasks":  [
+                                                   {
+                                                       "id":  "cmvscbgx60009vy24630t3ib1",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_research_01",
+                                                       "title":  "Research Audience for Egypt and the Gulf",
+                                                       "agentKey":  "market-research",
+                                                       "toolKey":  "research_retrieval",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_SAFE",
+                                                       "toolPermissions":  [
+                                                                               "ai:execute",
+                                                                               "knowledge:read"
+                                                                           ],
+                                                       "completionCriteria":  "Comprehensive audience research report detailing regional preferences and pain points for Code Zone Plus.",
+                                                       "reviewCriteria":  "Data accuracy and relevance to the Egyptian and Gulf tech markets.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:05.994Z",
+                                                       "updatedAt":  "2026-10-28T16:40:05.994Z"
+                                                   },
+                                                   {
+                                                       "id":  "cmvscbgxf000bvy24h9p2zko5",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_strategy_02",
+                                                       "title":  "Develop Campaign Strategy and Plan",
+                                                       "agentKey":  "marketing-agent",
+                                                       "toolKey":  "campaign_planner",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+                                                                         "task_research_01"
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Develop the strategy."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_SAFE",
+                                                       "toolPermissions":  [
+                                                                               "ai:execute",
+                                                                               "marketing:write"
+                                                                           ],
+                                                       "completionCriteria":  "Two-week campaign strategy roadmap outlining channels, messaging, and timelines.",
+                                                       "reviewCriteria":  "Alignment with audience research and campaign objectives.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:06.003Z",
+                                                       "updatedAt":  "2026-10-28T16:40:06.003Z"
+                                                   },
+                                                   {
+                                                       "id":  "cmvscbgxj000dvy243tlla7mn",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_content_03",
+                                                       "title":  "Create Campaign Content and Copywriting Brief",
+                                                       "agentKey":  "marketing-agent",
+                                                       "toolKey":  "copywriting_brief",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+                                                                         "task_strategy_02"
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Create the content."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_SAFE",
+                                                       "toolPermissions":  [
+                                                                               "ai:execute",
+                                                                               "marketing:write"
+                                                                           ],
+                                                       "completionCriteria":  "Complete copywriting brief and messaging assets for the two-week campaign.",
+                                                       "reviewCriteria":  "Clarity, tone consistency, and cultural appropriateness for Egypt and the Gulf.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:06.007Z",
+                                                       "updatedAt":  "2026-10-28T16:40:06.007Z"
+                                                   },
+                                                   {
+                                                       "id":  "cmvscbgxn000fvy242pl1uedv",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_creative_spec_04",
+                                                       "title":  "Specify Creative Assets",
+                                                       "agentKey":  "marketing-agent",
+                                                       "toolKey":  "creative_asset_spec",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+                                                                         "task_content_03"
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Create required creative asset specifications."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_SAFE",
+                                                       "toolPermissions":  [
+                                                                               "ai:execute"
+                                                                           ],
+                                                       "completionCriteria":  "Detailed specifications for all visual assets required in the campaign.",
+                                                       "reviewCriteria":  "Technical feasibility and alignment with brand guidelines.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:06.011Z",
+                                                       "updatedAt":  "2026-10-28T16:40:06.011Z"
+                                                   },
+                                                   {
+                                                       "id":  "cmvscbgxr000hvy24zb7yosal",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_image_gen_05",
+                                                       "title":  "Generate Creative Visual Assets",
+                                                       "agentKey":  "marketing-agent",
+                                                       "toolKey":  "image_generator",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+                                                                         "task_creative_spec_04"
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Generate the required creative assets."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_SAFE",
+                                                       "toolPermissions":  [
+                                                                               "ai:image"
+                                                                           ],
+                                                       "completionCriteria":  "Generated image assets matching creative specifications.",
+                                                       "reviewCriteria":  "Visual quality and adherence to asset specifications.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:06.016Z",
+                                                       "updatedAt":  "2026-10-28T16:40:06.016Z"
+                                                   },
+                                                   {
+                                                       "id":  "cmvscbgxv000jvy24py4wqi9t",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_review_06",
+                                                       "title":  "Quality Review of All Campaign Materials",
+                                                       "agentKey":  "qa-agent",
+                                                       "toolKey":  "quality_review",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+                                                                         "task_research_01",
+                                                                         "task_strategy_02",
+                                                                         "task_content_03",
+                                                                         "task_creative_spec_04",
+                                                                         "task_image_gen_05"
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Review everything."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_SAFE",
+                                                       "toolPermissions":  [
+                                                                               "ai:execute",
+                                                                               "knowledge:read"
+                                                                           ],
+                                                       "completionCriteria":  "Comprehensive quality review report covering research, strategy, copy, and visuals.",
+                                                       "reviewCriteria":  "Thoroughness of QA checks and readiness for stakeholder presentation.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:06.019Z",
+                                                       "updatedAt":  "2026-10-28T16:40:06.019Z"
+                                                   },
+                                                   {
+                                                       "id":  "cmvscbgxz000lvy2442q6rk96",
+                                                       "organizationId":  "cmvs2mfsd0000vybw13vs4twv",
+                                                       "workflowRunId":  "cmvscbgwl0007vy247m11b8wb",
+                                                       "taskKey":  "task_sync_07",
+                                                       "title":  "Sync Marketing Content for CEO Approval",
+                                                       "agentKey":  "marketing-agent",
+                                                       "toolKey":  "marketing_content_sync",
+                                                       "status":  "PENDING",
+                                                       "dependsOn":  [
+                                                                         "task_review_06"
+                                                                     ],
+                                                       "input":  {
+                                                                     "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Prepare it for my approval."
+                                                                 },
+                                                       "output":  null,
+                                                       "artifacts":  null,
+                                                       "error":  null,
+                                                       "retryCount":  0,
+                                                       "maxRetries":  2,
+                                                       "riskCategory":  "INTERNAL_CHANGE",
+                                                       "toolPermissions":  [
+                                                                               "marketing:write"
+                                                                           ],
+                                                       "completionCriteria":  "All campaign deliverables synced and packaged for CEO review and final sign-off.",
+                                                       "reviewCriteria":  "Completeness of the final campaign package.",
+                                                       "nextAttemptAt":  null,
+                                                       "timeoutMs":  120000,
+                                                       "leaseOwner":  null,
+                                                       "leaseExpiresAt":  null,
+                                                       "startedAt":  null,
+                                                       "finishedAt":  null,
+                                                       "latencyMs":  null,
+                                                       "usage":  null,
+                                                       "createdAt":  "2026-10-28T16:40:06.023Z",
+                                                       "updatedAt":  "2026-10-28T16:40:06.023Z"
+                                                   }
+                                               ]
+                                 },
+                 "plan":  {
+                              "goal":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf, including audience research, strategy development, content creation, creative asset generation, quality review, and final preparation for CEO approval.",
+                              "targetBrand":  "Code Zone Plus",
+                              "targetRegion":  "Egypt and the Gulf",
+                              "durationWeeks":  2,
+                              "deliverables":  [
+                                                   "Audience Research Report",
+                                                   "Campaign Strategy \u0026 Plan",
+                                                   "Copywriting Brief \u0026 Content Assets",
+                                                   "Creative Asset Specifications \u0026 Images",
+                                                   "Quality Review Report"
+                                               ],
+                              "assumptions":  [
+                                                  "Target audience consists of software development clients and tech enterprises in Egypt and GCC countries.",
+                                                  "Brand voice is professional, innovative, and authoritative."
+                                              ],
+                              "externalActions":  [
+
+                                                  ],
+                              "approvalRequired":  true,
+                              "estimatedCost":  {
+                                                    "provider":  "gemini",
+                                                    "model":  "gemini-3.5-flash-lite",
+                                                    "plannerActualTokens":  1888,
+                                                    "plannerActualCostUsd":  0.0004,
+                                                    "note":  "Cost reflects ACTUAL planner API usage only. Task-level provider costs are recorded per completed task; forward cost estimates are not reliably published by the provider."
+                                                },
+                              "source":  "GEMINI",
+                              "plannerNotes":  [
+
+                                               ],
+                              "tasks":  [
+                                            {
+                                                "taskKey":  "task_research_01",
+                                                "title":  "Research Audience for Egypt and the Gulf",
+                                                "agentKey":  "market-research",
+                                                "toolKey":  "research_retrieval",
+                                                "dependsOn":  [
+
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Research the audience."
+                                                          },
+                                                "riskCategory":  "INTERNAL_SAFE",
+                                                "completionCriteria":  "Comprehensive audience research report detailing regional preferences and pain points for Code Zone Plus.",
+                                                "reviewCriteria":  "Data accuracy and relevance to the Egyptian and Gulf tech markets."
+                                            },
+                                            {
+                                                "taskKey":  "task_strategy_02",
+                                                "title":  "Develop Campaign Strategy and Plan",
+                                                "agentKey":  "marketing-agent",
+                                                "toolKey":  "campaign_planner",
+                                                "dependsOn":  [
+                                                                  "task_research_01"
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Develop the strategy."
+                                                          },
+                                                "riskCategory":  "INTERNAL_SAFE",
+                                                "completionCriteria":  "Two-week campaign strategy roadmap outlining channels, messaging, and timelines.",
+                                                "reviewCriteria":  "Alignment with audience research and campaign objectives."
+                                            },
+                                            {
+                                                "taskKey":  "task_content_03",
+                                                "title":  "Create Campaign Content and Copywriting Brief",
+                                                "agentKey":  "marketing-agent",
+                                                "toolKey":  "copywriting_brief",
+                                                "dependsOn":  [
+                                                                  "task_strategy_02"
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Create the content."
+                                                          },
+                                                "riskCategory":  "INTERNAL_SAFE",
+                                                "completionCriteria":  "Complete copywriting brief and messaging assets for the two-week campaign.",
+                                                "reviewCriteria":  "Clarity, tone consistency, and cultural appropriateness for Egypt and the Gulf."
+                                            },
+                                            {
+                                                "taskKey":  "task_creative_spec_04",
+                                                "title":  "Specify Creative Assets",
+                                                "agentKey":  "marketing-agent",
+                                                "toolKey":  "creative_asset_spec",
+                                                "dependsOn":  [
+                                                                  "task_content_03"
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Create required creative asset specifications."
+                                                          },
+                                                "riskCategory":  "INTERNAL_SAFE",
+                                                "completionCriteria":  "Detailed specifications for all visual assets required in the campaign.",
+                                                "reviewCriteria":  "Technical feasibility and alignment with brand guidelines."
+                                            },
+                                            {
+                                                "taskKey":  "task_image_gen_05",
+                                                "title":  "Generate Creative Visual Assets",
+                                                "agentKey":  "marketing-agent",
+                                                "toolKey":  "image_generator",
+                                                "dependsOn":  [
+                                                                  "task_creative_spec_04"
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Generate the required creative assets."
+                                                          },
+                                                "riskCategory":  "INTERNAL_SAFE",
+                                                "completionCriteria":  "Generated image assets matching creative specifications.",
+                                                "reviewCriteria":  "Visual quality and adherence to asset specifications."
+                                            },
+                                            {
+                                                "taskKey":  "task_review_06",
+                                                "title":  "Quality Review of All Campaign Materials",
+                                                "agentKey":  "qa-agent",
+                                                "toolKey":  "quality_review",
+                                                "dependsOn":  [
+                                                                  "task_research_01",
+                                                                  "task_strategy_02",
+                                                                  "task_content_03",
+                                                                  "task_creative_spec_04",
+                                                                  "task_image_gen_05"
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Review everything."
+                                                          },
+                                                "riskCategory":  "INTERNAL_SAFE",
+                                                "completionCriteria":  "Comprehensive quality review report covering research, strategy, copy, and visuals.",
+                                                "reviewCriteria":  "Thoroughness of QA checks and readiness for stakeholder presentation."
+                                            },
+                                            {
+                                                "taskKey":  "task_sync_07",
+                                                "title":  "Sync Marketing Content for CEO Approval",
+                                                "agentKey":  "marketing-agent",
+                                                "toolKey":  "marketing_content_sync",
+                                                "dependsOn":  [
+                                                                  "task_review_06"
+                                                              ],
+                                                "input":  {
+                                                              "prompt":  "Prepare a two-week marketing campaign for Code Zone Plus targeting Egypt and the Gulf. Prepare it for my approval."
+                                                          },
+                                                "riskCategory":  "INTERNAL_CHANGE",
+                                                "completionCriteria":  "All campaign deliverables synced and packaged for CEO review and final sign-off.",
+                                                "reviewCriteria":  "Completeness of the final campaign package."
+                                            }
+                                        ]
+                          },
+                 "isDuplicate":  false,
+                 "execution":  "SCHEDULED"
+             }
+}

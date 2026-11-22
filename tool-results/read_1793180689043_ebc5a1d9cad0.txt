@@ -1,0 +1,1006 @@
+     1→     1→// Company OS — PostgreSQL schema (Prisma 6)
+     2→     2→// Money = integer minor units (amountMinor) + ISO currency. Never floats.
+     3→     3→
+     4→     4→generator client {
+     5→     5→  provider = "prisma-client-js"
+     6→     6→}
+     7→     7→
+     8→     8→datasource db {
+     9→     9→  provider = "postgresql"
+    10→    10→  url      = env("DATABASE_URL")
+    11→    11→}
+    12→    12→
+    13→    13→// ─────────────────────────── Identity & Access ───────────────────────────
+    14→    14→
+    15→    15→model Organization {
+    16→    16→  id           String   @id @default(cuid())
+    17→    17→  name         String
+    18→    18→  nameAr       String?
+    19→    19→  isDemo       Boolean  @default(false)
+    20→    20→  currencyBase String   @default("EGP")
+    21→    21→  timezone     String   @default("Africa/Cairo")
+    22→    22→  createdAt    DateTime @default(now())
+    23→    23→  updatedAt    DateTime @updatedAt
+    24→    24→
+    25→    25→  users        User[]
+    26→    26→  departments  Department[]
+    27→    27→  companies    Company[]
+    28→    28→  contacts     Contact[]
+    29→    29→  leads        Lead[]
+    30→    30→  campaigns    Campaign[]
+    31→    31→  deals        Deal[]
+    32→    32→  proposals    Proposal[]
+    33→    33→  clients      Client[]
+    34→    34→  projects     Project[]
+    35→    35→  invoices     Invoice[]
+    36→    36→  payments     Payment[]
+    37→    37→  expenses     Expense[]
+    38→    38→  accounts     Account[]
+    39→    39→  agents       Agent[]
+    40→    40→  agentRuns    AgentRun[]
+    41→    41→  approvals    Approval[]
+    42→    42→  workflows    Workflow[]
+    43→    43→  workflowRuns WorkflowRun[]
+    44→    44→  contentItems ContentItem[]
+    45→    45→  tickets      SupportTicket[]
+    46→    46→  knowledge    KnowledgeDoc[]
+    47→    47→  integrations Integration[]
+    48→    48→  goals        Goal[]
+    49→    49→  decisions    Decision[]
+    50→    50→  auditLogs    AuditLog[]
+    51→    51→  notifications Notification[]
+    52→    52→  activities   Activity[]
+    53→    53→}
+    54→    54→
+    55→    55→enum Role {
+    56→    56→  FOUNDER_CEO
+    57→    57→  ADMIN
+    58→    58→  SALES_MANAGER
+    59→    59→  SALES_REP
+    60→    60→  MARKETING_MANAGER
+    61→    61→  PROJECT_MANAGER
+    62→    62→  DEVELOPER
+    63→    63→  FINANCE_MANAGER
+    64→    64→  SUPPORT
+    65→    65→  AI_AGENT
+    66→    66→}
+    67→    67→
+    68→    68→model User {
+    69→    69→  id             String    @id @default(cuid())
+    70→    70→  email          String    @unique
+    71→    71→  passwordHash   String
+    72→    72→  name           String
+    73→    73→  nameAr         String?
+    74→    74→  role           Role      @default(SALES_REP)
+    75→    75→  organizationId String
+    76→    76→  organization   Organization @relation(fields: [organizationId], references: [id])
+    77→    77→  departmentId   String?
+    78→    78→  department     Department?  @relation(fields: [departmentId], references: [id])
+    79→    79→  locale         String    @default("ar")
+    80→    80→  isActive       Boolean   @default(true)
+    81→    81→  isDemo         Boolean   @default(false)
+    82→    82→  lastLoginAt    DateTime?
+    83→    83→  createdAt      DateTime  @default(now())
+    84→    84→  updatedAt      DateTime  @updatedAt
+    85→    85→
+    86→    86→  sessions        Session[]
+    87→    87→  assignedLeads   Lead[]        @relation("leadAssignee")
+    88→    88→  ownedDeals      Deal[]        @relation("dealOwner")
+    89→    89→  activities      Activity[]    @relation("activityActor")
+    90→    90→  tasks           Task[]        @relation("taskAssignee")
+    91→    91→  timeEntries     TimeEntry[]   @relation("timeEntryUser")
+    92→    92→  decisions       Decision[]
+    93→    93→  notifications   Notification[]
+    94→    94→  auditLogs       AuditLog[]
+    95→    95→  approvalsDecided Approval[]   @relation("approvalDecider")
+    96→    96→
+    97→    97→  @@index([organizationId])
+    98→    98→}
+    99→    99→
+   100→   100→model Department {
+   101→   101→  id             String @id @default(cuid())
+   102→   102→  organizationId String
+   103→   103→  organization   Organization @relation(fields: [organizationId], references: [id])
+   104→   104→  name           String
+   105→   105→  nameAr         String?
+   106→   106→  users          User[]
+   107→   107→
+   108→   108→  @@unique([organizationId, name])
+   109→   109→}
+   110→   110→
+   111→   111→model Session {
+   112→   112→  id             String   @id @default(cuid())
+   113→   113→  userId         String
+   114→   114→  user           User     @relation(fields: [userId], references: [id])
+   115→   115→  success        Boolean
+   116→   116→  ip             String?
+   117→   117→  userAgent      String?
+   118→   118→  createdAt      DateTime @default(now())
+   119→   119→
+   120→   120→  @@index([userId])
+   121→   121→}
+   122→   122→
+   123→   123→model AuditLog {
+   124→   124→  id             String   @id @default(cuid())
+   125→   125→  organizationId String
+   126→   126→  organization   Organization @relation(fields: [organizationId], references: [id])
+   127→   127→  actorId        String?
+   128→   128→  actor          User?    @relation(fields: [actorId], references: [id])
+   129→   129→  actorLabel     String?
+   130→   130→  action         String
+   131→   131→  entity         String
+   132→   132→  entityId       String?
+   133→   133→  meta           Json?
+   134→   134→  createdAt      DateTime @default(now())
+   135→   135→
+   136→   136→  @@index([organizationId, createdAt])
+   137→   137→}
+   138→   138→
+   139→   139→model Notification {
+   140→   140→  id             String   @id @default(cuid())
+   141→   141→  organizationId String
+   142→   142→  organization   Organization @relation(fields: [organizationId], references: [id])
+   143→   143→  userId         String
+   144→   144→  user           User     @relation(fields: [userId], references: [id])
+   145→   145→  title          String
+   146→   146→  body           String?
+   147→   147→  read           Boolean  @default(false)
+   148→   148→  link           String?
+   149→   149→  createdAt      DateTime @default(now())
+   150→   150→
+   151→   151→  @@index([userId, read])
+   152→   152→}
+   153→   153→
+   154→   154→// ─────────────────────────── CRM ───────────────────────────
+   155→   155→
+   156→   156→model Company {
+   157→   157→  id             String   @id @default(cuid())
+   158→   158→  organizationId String
+   159→   159→  organization   Organization @relation(fields: [organizationId], references: [id])
+   160→   160→  name           String
+   161→   161→  normalizedName String
+   162→   162→  nameAr         String?
+   163→   163→  industry       String?
+   164→   164→  country        String?
+   165→   165→  city           String?
+   166→   166→  size           String?
+   167→   167→  website        String?
+   168→   168→  phone          String?
+   169→   169→  notes          String?
+   170→   170→  isDemo         Boolean  @default(false)
+   171→   171→  createdAt      DateTime @default(now())
+   172→   172→  updatedAt      DateTime @updatedAt
+   173→   173→
+   174→   174→  contacts  Contact[]
+   175→   175→  leads     Lead[]
+   176→   176→  deals     Deal[]
+   177→   177→  client    Client?
+   178→   178→
+   179→   179→  @@unique([organizationId, normalizedName])
+   180→   180→  @@index([organizationId])
+   181→   181→}
+   182→   182→
+   183→   183→model Contact {
+   184→   184→  id             String   @id @default(cuid())
+   185→   185→  organizationId String
+   186→   186→  organization   Organization @relation(fields: [organizationId], references: [id])
+   187→   187→  companyId      String?
+   188→   188→  company        Company? @relation(fields: [companyId], references: [id])
+   189→   189→  name           String
+   190→   190→  title          String?
+   191→   191→  email          String?
+   192→   192→  phone          String?
+   193→   193→  preferredLocale String? @default("ar")
+   194→   194→  marketingOptIn Boolean  @default(false)
+   195→   195→  isDemo         Boolean  @default(false)
+   196→   196→  createdAt      DateTime @default(now())
+   197→   197→  updatedAt      DateTime @updatedAt
+   198→   198→
+   199→   199→  leads Lead[]
+   200→   200→
+   201→   201→  @@unique([organizationId, email])
+   202→   202→  @@index([organizationId])
+   203→   203→}
+   204→   204→
+   205→   205→enum LeadStatus {
+   206→   206→  NEW
+   207→   207→  RESEARCHING
+   208→   208→  QUALIFIED
+   209→   209→  CONTACT_APPROVED
+   210→   210→  CONTACTED
+   211→   211→  REPLIED
+   212→   212→  MEETING_SCHEDULED
+   213→   213→  PROPOSAL_SENT
+   214→   214→  WON
+   215→   215→  LOST
+   216→   216→  DO_NOT_CONTACT
+   217→   217→}
+   218→   218→
+   219→   219→enum LeadSourceKey {
+   220→   220→  INBOUND_WEB
+   221→   221→  CSV_IMPORT
+   222→   222→  REFERRAL
+   223→   223→  OUTBOUND_RESEARCH
+   224→   224→  CAMPAIGN
+   225→   225→}
+   226→   226→
+   227→   227→model LeadSource {
+   228→   228→  id             String @id @default(cuid())
+   229→   229→  organizationId String
+   230→   230→  key            LeadSourceKey
+   231→   231→  name           String
+   232→   232→  nameAr         String?
+   233→   233→  description    String?
+   234→   234→  isDemo         Boolean @default(false)
+   235→   235→
+   236→   236→  leads Lead[]
+   237→   237→
+   238→   238→  @@unique([organizationId, key])
+   239→   239→}
+   240→   240→
+   241→   241→model Campaign {
+   242→   242→  id             String   @id @default(cuid())
+   243→   243→  organizationId String
+   244→   244→  organization   Organization @relation(fields: [organizationId], references: [id])
+   245→   245→  name           String
+   246→   246→  channel        String?
+   247→   247→  budgetMinor    Int?
+   248→   248→  currency       String   @default("EGP")
+   249→   249→  utmSource      String?
+   250→   250→  utmMedium      String?
+   251→   251→  utmCampaign    String?
+   252→   252→  status         String   @default("ACTIVE")
+   253→   253→  startsAt       DateTime?
+   254→   254→  endsAt         DateTime?
+   255→   255→  isDemo         Boolean  @default(false)
+   256→   256→  createdAt      DateTime @default(now())
+   257→   257→  updatedAt      DateTime @updatedAt
+   258→   258→
+   259→   259→  leads        Lead[]
+   260→   260→  contentItems ContentItem[]
+   261→   261→
+   262→   262→  @@index([organizationId])
+   263→   263→}
+   264→   264→
+   265→   265→model Lead {
+   266→   266→  id             String   @id @default(cuid())
+   267→   267→  organizationId String
+   268→   268→  organization   Organization @relation(fields: [organizationId], references: [id])
+   269→   269→  name           String
+   270→   270→  email          String?
+   271→   271→  phone          String?
+   272→   272→  companyId      String?
+   273→   273→  company        Company? @relation(fields: [companyId], references: [id])
+   274→   274→  contactId      String?
+   275→   275→  contact        Contact? @relation(fields: [contactId], references: [id])
+   276→   276→  sourceId       String?
+   277→   277→  source         LeadSource? @relation(fields: [sourceId], references: [id])
+   278→   278→  campaignId     String?
+   279→   279→  campaign       Campaign? @relation(fields: [campaignId], references: [id])
+   280→   280→  status         LeadStatus @default(NEW)
+   281→   281→  score          Int?
+   282→   282→  evidence       Json?      // [{claim, label: verified|sourced|inference, source}]
+   283→   283→  aiSummary      String?
+   284→   284→  country        String?
+   285→   285→  industry       String?
+   286→   286→  interest       String?
+   287→   287→  notes          String?
+   288→   288→  assigneeId     String?
+   289→   289→  assignee       User?    @relation("leadAssignee", fields: [assigneeId], references: [id])
+   290→   290→  lastContactedAt DateTime?
+   291→   291→  isDemo         Boolean  @default(false)
+   292→   292→  createdAt      DateTime @default(now())
+   293→   293→  updatedAt      DateTime @updatedAt
+   294→   294→
+   295→   295→  activities Activity[]
+   296→   296→  deals      Deal[]
+   297→   297→
+   298→   298→  @@unique([organizationId, email])
+   299→   299→  @@index([organizationId, status])
+   300→   300→  @@index([assigneeId])
+   301→   301→}
+   302→   302→
+   303→   303→enum ActivityType {
+   304→   304→  CALL
+   305→   305→  MEETING
+   306→   306→  EMAIL
+   307→   307→  NOTE
+   308→   308→  TASK
+   309→   309→  STAGE_CHANGE
+   310→   310→}
+   311→   311→
+   312→   312→model Activity {
+   313→   313→  id             String   @id @default(cuid())
+   314→   314→  organizationId String
+   315→   315→  organization   Organization @relation(fields: [organizationId], references: [id])
+   316→   316→  type           ActivityType
+   317→   317→  subject        String
+   318→   318→  body           String?
+   319→   319→  leadId         String?
+   320→   320→  lead           Lead?    @relation(fields: [leadId], references: [id])
+   321→   321→  dealId         String?
+   322→   322→  deal           Deal?    @relation(fields: [dealId], references: [id])
+   323→   323→  contactId      String?
+   324→   324→  companyId      String?
+   325→   325→  actorId        String?
+   326→   326→  actor          User?    @relation("activityActor", fields: [actorId], references: [id])
+   327→   327→  dueAt          DateTime?
+   328→   328→  doneAt         DateTime?
+   329→   329→  outcome        String?
+   330→   330→  isDemo         Boolean  @default(false)
+   331→   331→  createdAt      DateTime @default(now())
+   332→   332→
+   333→   333→  @@index([organizationId, createdAt])
+   334→   334→  @@index([leadId])
+   335→   335→  @@index([dealId])
+   336→   336→}
+   337→   337→
+   338→   338→enum DealStage {
+   339→   339→  LEAD
+   340→   340→  QUALIFIED
+   341→   341→  PROPOSAL
+   342→   342→  NEGOTIATION
+   343→   343→  WON
+   344→   344→  LOST
+   345→   345→}
+   346→   346→
+   347→   347→model Deal {
+   348→   348→  id              String   @id @default(cuid())
+   349→   349→  organizationId  String
+   350→   350→  organization    Organization @relation(fields: [organizationId], references: [id])
+   351→   351→  title           String
+   352→   352→  companyId       String?
+   353→   353→  company         Company? @relation(fields: [companyId], references: [id])
+   354→   354→  leadId          String?
+   355→   355→  lead            Lead?    @relation(fields: [leadId], references: [id])
+   356→   356→  stage           DealStage @default(LEAD)
+   357→   357→  valueMinor      Int      @default(0)
+   358→   358→  currency        String   @default("EGP")
+   359→   359→  probability     Int      @default(30)
+   360→   360→  expectedCloseAt DateTime?
+   361→   361→  nextAction      String?
+   362→   362→  lostReason      String?
+   363→   363→  ownerId         String?
+   364→   364→  owner           User?    @relation("dealOwner", fields: [ownerId], references: [id])
+   365→   365→  isRecurring     Boolean  @default(false)
+   366→   366→  isDemo          Boolean  @default(false)
+   367→   367→  createdAt       DateTime @default(now())
+   368→   368→  updatedAt       DateTime @updatedAt
+   369→   369→
+   370→   370→  activities Activity[]
+   371→   371→  proposals  Proposal[]
+   372→   372→  projects   Project[]
+   373→   373→  invoices   Invoice[]
+   374→   374→
+   375→   375→  @@index([organizationId, stage])
+   376→   376→  @@index([ownerId])
+   377→   377→}
+   378→   378→
+   379→   379→enum ProposalStatus {
+   380→   380→  DRAFT
+   381→   381→  SENT
+   382→   382→  APPROVED
+   383→   383→  REJECTED
+   384→   384→}
+   385→   385→
+   386→   386→model Proposal {
+   387→   387→  id             String   @id @default(cuid())
+   388→   388→  organizationId String
+   389→   389→  organization   Organization @relation(fields: [organizationId], references: [id])
+   390→   390→  dealId         String
+   391→   391→  deal           Deal     @relation(fields: [dealId], references: [id])
+   392→   392→  version        Int      @default(1)
+   393→   393→  title          String
+   394→   394→  summary        String?
+   395→   395→  items          Json?    // [{description, qty, unitMinor}]
+   396→   396→  totalMinor     Int      @default(0)
+   397→   397→  currency       String   @default("EGP")
+   398→   398→  status         ProposalStatus @default(DRAFT)
+   399→   399→  validUntil     DateTime?
+   400→   400→  isDemo         Boolean  @default(false)
+   401→   401→  createdAt      DateTime @default(now())
+   402→   402→  updatedAt      DateTime @updatedAt
+   403→   403→
+   404→   404→  @@index([dealId])
+   405→   405→}
+   406→   406→
+   407→   407→// ─────────────────────────── Clients & Delivery ───────────────────────────
+   408→   408→
+   409→   409→enum ClientStatus {
+   410→   410→  ACTIVE
+   411→   411→  ONBOARDING
+   412→   412→  AT_RISK
+   413→   413→  CHURNED
+   414→   414→}
+   415→   415→
+   416→   416→model Client {
+   417→   417→  id             String   @id @default(cuid())
+   418→   418→  organizationId String
+   419→   419→  organization   Organization @relation(fields: [organizationId], references: [id])
+   420→   420→  companyId      String   @unique
+   421→   421→  company        Company  @relation(fields: [companyId], references: [id])
+   422→   422→  status         ClientStatus @default(ONBOARDING)
+   423→   423→  healthScore    Int      @default(70)
+   424→   424→  onboardingSteps Json?   // [{key,label,done}]
+   425→   425→  renewalAt      DateTime?
+   426→   426→  mrrMinor       Int      @default(0)
+   427→   427→  currency       String   @default("EGP")
+   428→   428→  isDemo         Boolean  @default(false)
+   429→   429→  createdAt      DateTime @default(now())
+   430→   430→  updatedAt      DateTime @updatedAt
+   431→   431→
+   432→   432→  projects  Project[]
+   433→   433→  invoices  Invoice[]
+   434→   434→  tickets   SupportTicket[]
+   435→   435→
+   436→   436→  @@index([organizationId])
+   437→   437→}
+   438→   438→
+   439→   439→enum ProjectStatus {
+   440→   440→  PLANNING
+   441→   441→  ACTIVE
+   442→   442→  ON_HOLD
+   443→   443→  COMPLETED
+   444→   444→  CANCELLED
+   445→   445→}
+   446→   446→
+   447→   447→model Project {
+   448→   448→  id             String   @id @default(cuid())
+   449→   449→  organizationId String
+   450→   450→  organization   Organization @relation(fields: [organizationId], references: [id])
+   451→   451→  name           String
+   452→   452→  clientId       String?
+   453→   453→  client         Client?  @relation(fields: [clientId], references: [id])
+   454→   454→  dealId         String?
+   455→   455→  deal           Deal?    @relation(fields: [dealId], references: [id])
+   456→   456→  status         ProjectStatus @default(PLANNING)
+   457→   457→  budgetMinor    Int      @default(0)
+   458→   458→  currency       String   @default("EGP")
+   459→   459→  startsAt       DateTime?
+   460→   460→  dueAt          DateTime?
+   461→   461→  progress       Int      @default(0)
+   462→   462→  blocker        String?
+   463→   463→  isDemo         Boolean  @default(false)
+   464→   464→  createdAt      DateTime @default(now())
+   465→   465→  updatedAt      DateTime @updatedAt
+   466→   466→
+   467→   467→  milestones Milestone[]
+   468→   468→  tasks      Task[]
+   469→   469→  expenses   Expense[]
+   470→   470→
+   471→   471→  @@index([organizationId, status])
+   472→   472→  @@index([clientId])
+   473→   473→}
+   474→   474→
+   475→   475→enum MilestoneStatus {
+   476→   476→  PENDING
+   477→   477→  IN_PROGRESS
+   478→   478→  DONE
+   479→   479→  LATE
+   480→   480→}
+   481→   481→
+   482→   482→model Milestone {
+   483→   483→  id        String   @id @default(cuid())
+   484→   484→  projectId String
+   485→   485→  project   Project  @relation(fields: [projectId], references: [id])
+   486→   486→  title     String
+   487→   487→  dueAt     DateTime?
+   488→   488→  status    MilestoneStatus @default(PENDING)
+   489→   489→  isDemo    Boolean  @default(false)
+   490→   490→  createdAt DateTime @default(now())
+   491→   491→
+   492→   492→  tasks Task[]
+   493→   493→
+   494→   494→  @@index([projectId])
+   495→   495→}
+   496→   496→
+   497→   497→enum TaskStatus {
+   498→   498→  TODO
+   499→   499→  IN_PROGRESS
+   500→   500→  BLOCKED
+   501→   501→  REVIEW
+   502→   502→  DONE
+   503→   503→}
+   504→   504→
+   505→   505→enum TaskPriority {
+   506→   506→  LOW
+   507→   507→  MEDIUM
+   508→   508→  HIGH
+   509→   509→  URGENT
+   510→   510→}
+   511→   511→
+   512→   512→model Task {
+   513→   513→  id          String   @id @default(cuid())
+   514→   514→  organizationId String
+   515→   515→  projectId   String?
+   516→   516→  project     Project? @relation(fields: [projectId], references: [id])
+   517→   517→  milestoneId String?
+   518→   518→  milestone   Milestone? @relation(fields: [milestoneId], references: [id])
+   519→   519→  title       String
+   520→   520→  description String?
+   521→   521→  status      TaskStatus @default(TODO)
+   522→   522→  priority    TaskPriority @default(MEDIUM)
+   523→   523→  assigneeId  String?
+   524→   524→  assignee    User?    @relation("taskAssignee", fields: [assigneeId], references: [id])
+   525→   525→  dueAt       DateTime?
+   526→   526→  estimateMin Int?
+   527→   527→  blockedReason String?
+   528→   528→  isDemo      Boolean  @default(false)
+   529→   529→  createdAt   DateTime @default(now())
+   530→   530→  updatedAt   DateTime @updatedAt
+   531→   531→
+   532→   532→  timeEntries TimeEntry[]
+   533→   533→
+   534→   534→  @@index([projectId, status])
+   535→   535→  @@index([assigneeId])
+   536→   536→}
+   537→   537→
+   538→   538→model TimeEntry {
+   539→   539→  id        String   @id @default(cuid())
+   540→   540→  taskId    String
+   541→   541→  task      Task     @relation(fields: [taskId], references: [id])
+   542→   542→  userId    String?
+   543→   543→  user      User?    @relation("timeEntryUser", fields: [userId], references: [id])
+   544→   544→  minutes   Int
+   545→   545→  note      String?
+   546→   546→  loggedAt  DateTime @default(now())
+   547→   547→  isDemo    Boolean  @default(false)
+   548→   548→
+   549→   549→  @@index([taskId])
+   550→   550→}
+   551→   551→
+   552→   552→// ─────────────────────────── Finance ───────────────────────────
+   553→   553→
+   554→   554→enum AccountKind {
+   555→   555→  CASH
+   556→   556→  BANK
+   557→   557→  RECEIVABLE
+   558→   558→  PAYABLE
+   559→   559→  REVENUE
+   560→   560→  EXPENSE
+   561→   561→  EQUITY
+   562→   562→}
+   563→   563→
+   564→   564→model Account {
+   565→   565→  id             String @id @default(cuid())
+   566→   566→  organizationId String
+   567→   567→  organization   Organization @relation(fields: [organizationId], references: [id])
+   568→   568→  code           String
+   569→   569→  name           String
+   570→   570→  nameAr         String?
+   571→   571→  kind           AccountKind
+   572→   572→  currency       String @default("EGP")
+   573→   573→  isDemo         Boolean @default(false)
+   574→   574→
+   575→   575→  @@unique([organizationId, code])
+   576→   576→}
+   577→   577→
+   578→   578→enum InvoiceStatus {
+   579→   579→  DRAFT
+   580→   580→  SENT
+   581→   581→  PARTIALLY_PAID
+   582→   582→  PAID
+   583→   583→  OVERDUE
+   584→   584→  VOID
+   585→   585→}
+   586→   586→
+   587→   587→model Invoice {
+   588→   588→  id             String   @id @default(cuid())
+   589→   589→  organizationId String
+   590→   590→  organization   Organization @relation(fields: [organizationId], references: [id])
+   591→   591→  number         String
+   592→   592→  clientId       String?
+   593→   593→  client         Client?  @relation(fields: [clientId], references: [id])
+   594→   594→  dealId         String?
+   595→   595→  deal           Deal?    @relation(fields: [dealId], references: [id])
+   596→   596→  projectId      String?
+   597→   597→  status         InvoiceStatus @default(DRAFT)
+   598→   598→  issueAt        DateTime @default(now())
+   599→   599→  dueAt          DateTime?
+   600→   600→  subtotalMinor  Int      @default(0)
+   601→   601→  taxMinor       Int      @default(0)
+   602→   602→  totalMinor     Int      @default(0)
+   603→   603→  paidMinor      Int      @default(0)
+   604→   604→  currency       String   @default("EGP")
+   605→   605→  notes          String?
+   606→   606→  isRecurring    Boolean  @default(false)
+   607→   607→  isDemo         Boolean  @default(false)
+   608→   608→  createdAt      DateTime @default(now())
+   609→   609→  updatedAt      DateTime @updatedAt
+   610→   610→
+   611→   611→  items       InvoiceItem[]
+   612→   612→  allocations PaymentAllocation[]
+   613→   613→
+   614→   614→  @@unique([organizationId, number])
+   615→   615→  @@index([organizationId, status])
+   616→   616→  @@index([clientId])
+   617→   617→}
+   618→   618→
+   619→   619→model InvoiceItem {
+   620→   620→  id          String @id @default(cuid())
+   621→   621→  invoiceId   String
+   622→   622→  invoice     Invoice @relation(fields: [invoiceId], references: [id])
+   623→   623→  description String
+   624→   624→  qty         Int     @default(1)
+   625→   625→  unitMinor   Int     @default(0)
+   626→   626→  totalMinor  Int     @default(0)
+   627→   627→
+   628→   628→  @@index([invoiceId])
+   629→   629→}
+   630→   630→
+   631→   631→enum PaymentMethod {
+   632→   632→  BANK_TRANSFER
+   633→   633→  CASH
+   634→   634→  CARD
+   635→   635→  WALLET
+   636→   636→  OTHER
+   637→   637→}
+   638→   638→
+   639→   639→model Payment {
+   640→   640→  id             String   @id @default(cuid())
+   641→   641→  organizationId String
+   642→   642→  organization   Organization @relation(fields: [organizationId], references: [id])
+   643→   643→  number         String
+   644→   644→  clientId       String?
+   645→   645→  amountMinor    Int
+   646→   646→  currency       String   @default("EGP")
+   647→   647→  method         PaymentMethod @default(BANK_TRANSFER)
+   648→   648→  receivedAt     DateTime @default(now())
+   649→   649→  reference      String?
+   650→   650→  note           String?
+   651→   651→  isDemo         Boolean  @default(false)
+   652→   652→  createdAt      DateTime @default(now())
+   653→   653→  updatedAt      DateTime @updatedAt
+   654→   654→
+   655→   655→  allocations PaymentAllocation[]
+   656→   656→
+   657→   657→  @@unique([organizationId, number])
+   658→   658→  @@index([organizationId])
+   659→   659→}
+   660→   660→
+   661→   661→model PaymentAllocation {
+   662→   662→  id        String @id @default(cuid())
+   663→   663→  paymentId String
+   664→   664→  payment   Payment @relation(fields: [paymentId], references: [id])
+   665→   665→  invoiceId String
+   666→   666→  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+   667→   667→  amountMinor Int
+   668→   668→
+   669→   669→  @@index([paymentId])
+   670→   670→  @@index([invoiceId])
+   671→   671→}
+   672→   672→
+   673→   673→enum ExpenseStatus {
+   674→   674→  PENDING
+   675→   675→  APPROVED
+   676→   676→  REJECTED
+   677→   677→}
+   678→   678→
+   679→   679→model Expense {
+   680→   680→  id             String   @id @default(cuid())
+   681→   681→  organizationId String
+   682→   682→  organization   Organization @relation(fields: [organizationId], references: [id])
+   683→   683→  category       String
+   684→   684→  vendor         String?
+   685→   685→  description    String?
+   686→   686→  amountMinor    Int
+   687→   687→  currency       String   @default("EGP")
+   688→   688→  status         ExpenseStatus @default(PENDING)
+   689→   689→  projectId      String?
+   690→   690→  project        Project? @relation(fields: [projectId], references: [id])
+   691→   691→  spentAt        DateTime @default(now())
+   692→   692→  approvedById   String?
+   693→   693→  isDemo         Boolean  @default(false)
+   694→   694→  createdAt      DateTime @default(now())
+   695→   695→
+   696→   696→  @@index([organizationId, spentAt])
+   697→   697→}
+   698→   698→
+   699→   699→// ─────────────────────────── AI Workforce ───────────────────────────
+   700→   700→
+   701→   701→model Agent {
+   702→   702→  id             String   @id @default(cuid())
+   703→   703→  organizationId String
+   704→   704→  organization   Organization @relation(fields: [organizationId], references: [id])
+   705→   705→  key            String
+   706→   706→  name           String
+   707→   707→  nameAr         String?
+   708→   708→  purpose        String?
+   709→   709→  providerKey    String   @default("z-ai-sdk")
+   710→   710→  model          String   @default("glm-4.6")
+   711→   711→  systemPrompt   String?
+   712→   712→  inputSchema    Json?
+   713→   713→  outputSchema   Json?
+   714→   714→  toolPermissions String[] @default([])
+   715→   715→  requireApproval Boolean @default(false)
+   716→   716→  enabled        Boolean  @default(true)
+   717→   717→  budgetUsdCents Int      @default(500)
+   718→   718→  isDemo         Boolean  @default(false)
+   719→   719→  createdAt      DateTime @default(now())
+   720→   720→  updatedAt      DateTime @updatedAt
+   721→   721→
+   722→   722→  runs AgentRun[]
+   723→   723→
+   724→   724→  @@unique([organizationId, key])
+   725→   725→}
+   726→   726→
+   727→   727→enum AgentRunStatus {
+   728→   728→  PENDING
+   729→   729→  RUNNING
+   730→   730→  SUCCEEDED
+   731→   731→  FAILED
+   732→   732→  AWAITING_APPROVAL
+   733→   733→}
+   734→   734→
+   735→   735→model AgentRun {
+   736→   736→  id             String   @id @default(cuid())
+   737→   737→  organizationId String
+   738→   738→  organization   Organization @relation(fields: [organizationId], references: [id])
+   739→   739→  agentId        String
+   740→   740→  agent          Agent    @relation(fields: [agentId], references: [id])
+   741→   741→  triggeredById  String?
+   742→   742→  input          Json?
+   743→   743→  output         Json?
+   744→   744→  status         AgentRunStatus @default(PENDING)
+   745→   745→  error          String?
+   746→   746→  latencyMs      Int?
+   747→   747→  usage          Json?    // {promptTokens?, completionTokens?, costUsdCents?}
+   748→   748→  idempotencyKey String?
+   749→   749→  startedAt      DateTime @default(now())
+   750→   750→  finishedAt     DateTime?
+   751→   751→
+   752→   752→  @@index([agentId, startedAt])
+   753→   753→  @@index([organizationId, idempotencyKey])
+   754→   754→}
+   755→   755→
+   756→   756→// ─────────────────────────── Approvals ───────────────────────────
+   757→   757→
+   758→   758→enum ApprovalType {
+   759→   759→  OUTREACH_SEND
+   760→   760→  INVOICE_REMINDER
+   761→   761→  AGENT_ACTION
+   762→   762→  WORKFLOW_STEP
+   763→   763→  EXPENSE_APPROVAL
+   764→   764→  DEAL_DISCOUNT
+   765→   765→}
+   766→   766→
+   767→   767→enum ApprovalStatus {
+   768→   768→  PENDING
+   769→   769→  APPROVED
+   770→   770→  REJECTED
+   771→   771→}
+   772→   772→
+   773→   773→model Approval {
+   774→   774→  id             String   @id @default(cuid())
+   775→   775→  organizationId String
+   776→   776→  organization   Organization @relation(fields: [organizationId], references: [id])
+   777→   777→  type           ApprovalType
+   778→   778→  title          String
+   779→   779→  payload        Json?
+   780→   780→  status         ApprovalStatus @default(PENDING)
+   781→   781→  requestedBy    String?   // agent key or user id
+   782→   782→  decidedById    String?
+   783→   783→  decider        User?    @relation("approvalDecider", fields: [decidedById], references: [id])
+   784→   784→  decisionNote   String?
+   785→   785→  decidedAt      DateTime?
+   786→   786→  isDemo         Boolean  @default(false)
+   787→   787→  createdAt      DateTime @default(now())
+   788→   788→
+   789→   789→  @@index([organizationId, status])
+   790→   790→}
+   791→   791→
+   792→   792→// ─────────────────────────── Automation ───────────────────────────
+   793→   793→
+   794→   794→model Workflow {
+   795→   795→  id             String   @id @default(cuid())
+   796→   796→  organizationId String
+   797→   797→  organization   Organization @relation(fields: [organizationId], references: [id])
+   798→   798→  key            String
+   799→   799→  name           String
+   800→   800→  nameAr         String?
+   801→   801→  description    String?
+   802→   802→  definition     Json?    // ordered steps
+   803→   803→  enabled        Boolean  @default(true)
+   804→   804→  isDemo         Boolean  @default(false)
+   805→   805→  createdAt      DateTime @default(now())
+   806→   806→  updatedAt      DateTime @updatedAt
+   807→   807→
+   808→   808→  runs WorkflowRun[]
+   809→   809→
+   810→   810→  @@unique([organizationId, key])
+   811→   811→}
+   812→   812→
+   813→   813→enum WorkflowRunStatus {
+   814→   814→  RUNNING
+   815→   815→  SUCCEEDED
+   816→   816→  FAILED
+   817→   817→  SKIPPED
+   818→   818→}
+   819→   819→
+   820→   820→model WorkflowRun {
+   821→   821→  id             String   @id @default(cuid())
+   822→   822→  organizationId String
+   823→   823→  organization   Organization @relation(fields: [organizationId], references: [id])
+   824→   824→  workflowId     String
+   825→   825→  workflow       Workflow @relation(fields: [workflowId], references: [id])
+   826→   826→  trigger        String
+   827→   827→  input          Json?
+   828→   828→  steps          Json?    // [{step, status, detail, at}]
+   829→   829→  status         WorkflowRunStatus @default(RUNNING)
+   830→   830→  error          String?
+   831→   831→  idempotencyKey String?
+   832→   832→  startedAt      DateTime @default(now())
+   833→   833→  finishedAt     DateTime?
+   834→   834→
+   835→   835→  @@unique([organizationId, idempotencyKey])
+   836→   836→  @@index([workflowId, startedAt])
+   837→   837→}
+   838→   838→
+   839→   839→// ─────────────────────────── Marketing ───────────────────────────
+   840→   840→
+   841→   841→enum ContentStatus {
+   842→   842→  DRAFT
+   843→   843→  IN_REVIEW
+   844→   844→  APPROVED
+   845→   845→  PUBLISHED
+   846→   846→}
+   847→   847→
+   848→   848→model ContentItem {
+   849→   849→  id             String   @id @default(cuid())
+   850→   850→  organizationId String
+   851→   851→  organization   Organization @relation(fields: [organizationId], references: [id])
+   852→   852→  title          String
+   853→   853→  channel        String
+   854→   854→  body           String?
+   855→   855→  bodyAr         String?
+   856→   856→  status         ContentStatus @default(DRAFT)
+   857→   857→  publishAt      DateTime?
+   858→   858→  campaignId     String?
+   859→   859→  campaign       Campaign? @relation(fields: [campaignId], references: [id])
+   860→   860→  isDemo         Boolean  @default(false)
+   861→   861→  createdAt      DateTime @default(now())
+   862→   862→  updatedAt      DateTime @updatedAt
+   863→   863→
+   864→   864→  @@index([organizationId, status])
+   865→   865→}
+   866→   866→
+   867→   867→// ─────────────────────────── Support ───────────────────────────
+   868→   868→
+   869→   869→enum TicketStatus {
+   870→   870→  OPEN
+   871→   871→  PENDING
+   872→   872→  RESOLVED
+   873→   873→  CLOSED
+   874→   874→}
+   875→   875→
+   876→   876→enum TicketPriority {
+   877→   877→  LOW
+   878→   878→  MEDIUM
+   879→   879→  HIGH
+   880→   880→  URGENT
+   881→   881→}
+   882→   882→
+   883→   883→model SupportTicket {
+   884→   884→  id             String   @id @default(cuid())
+   885→   885→  organizationId String
+   886→   886→  organization   Organization @relation(fields: [organizationId], references: [id])
+   887→   887→  number         String
+   888→   888→  subject        String
+   889→   889→  clientId       String?
+   890→   890→  client         Client?  @relation(fields: [clientId], references: [id])
+   891→   891→  status         TicketStatus @default(OPEN)
+   892→   892→  priority       TicketPriority @default(MEDIUM)
+   893→   893→  slaDueAt       DateTime?
+   894→   894→  isDemo         Boolean  @default(false)
+   895→   895→  createdAt      DateTime @default(now())
+   896→   896→  updatedAt      DateTime @updatedAt
+   897→   897→
+   898→   898→  messages TicketMessage[]
+   899→   899→
+   900→   900→  @@unique([organizationId, number])
+   901→   901→  @@index([organizationId, status])
+   902→   902→}
+   903→   903→
+   904→   904→model TicketMessage {
+   905→   905→  id         String   @id @default(cuid())
+   906→   906→  ticketId   String
+   907→   907→  ticket     SupportTicket @relation(fields: [ticketId], references: [id])
+   908→   908→  authorType String   // USER | CLIENT | AI_DRAFT
+   909→   909→  authorName String?
+   910→   910→  body       String
+   911→   911→  internal   Boolean  @default(false)
+   912→   912→  createdAt  DateTime @default(now())
+   913→   913→
+   914→   914→  @@index([ticketId])
+   915→   915→}
+   916→   916→
+   917→   917→// ─────────────────────────── Knowledge ───────────────────────────
+   918→   918→
+   919→   919→model KnowledgeDoc {
+   920→   920→  id             String   @id @default(cuid())
+   921→   921→  organizationId String
+   922→   922→  organization   Organization @relation(fields: [organizationId], references: [id])
+   923→   923→  title          String
+   924→   924→  category       String   // SOP | PLAYBOOK | PRICING | PROMPT | ARCHITECTURE | STRATEGY
+   925→   925→  body           String?
+   926→   926→  accessLevel    String   @default("COMPANY")
+   927→   927→  version        Int      @default(1)
+   928→   928→  isDemo         Boolean  @default(false)
+   929→   929→  createdAt      DateTime @default(now())
+   930→   930→  updatedAt      DateTime @updatedAt
+   931→   931→
+   932→   932→  @@index([organizationId, category])
+   933→   933→}
+   934→   934→
+   935→   935→// ─────────────────────────── CEO Workspace ───────────────────────────
+   936→   936→
+   937→   937→model Goal {
+   938→   938→  id             String   @id @default(cuid())
+   939→   939→  organizationId String
+   940→   940→  organization   Organization @relation(fields: [organizationId], references: [id])
+   941→   941→  title          String
+   942→   942→  metric         String   // e.g. REVENUE_RECEIVED, QUALIFIED_LEADS, ACTIVE_PROJECTS
+   943→   943→  targetMinor    Int?     // for money metrics (minor units)
+   944→   944→  targetCount    Int?
+   945→   945→  currency       String?
+   946→   946→  period         String   // Q1-2026, 2026-10 …
+   947→   947→  progress       Int?     // 0..100 manual override
+   948→   948→  isDemo         Boolean  @default(false)
+   949→   949→  createdAt      DateTime @default(now())
+   950→   950→
+   951→   951→  @@index([organizationId, period])
+   952→   952→}
+   953→   953→
+   954→   954→model Decision {
+   955→   955→  id             String   @id @default(cuid())
+   956→   956→  organizationId String
+   957→   957→  organization   Organization @relation(fields: [organizationId], references: [id])
+   958→   958→  title          String
+   959→   959→  context        String?
+   960→   960→  rationale      String?
+   961→   961→  followUp       String?
+   962→   962→  decidedById    String?
+   963→   963→  decider        User?    @relation(fields: [decidedById], references: [id])
+   964→   964→  decidedAt      DateTime @default(now())
+   965→   965→  isDemo         Boolean  @default(false)
+   966→   966→
+   967→   967→  @@index([organizationId, decidedAt])
+   968→   968→}
+   969→   969→
+   970→   970→// ─────────────────────────── Integrations & Safety ───────────────────────────
+   971→   971→
+   972→   972→model Integration {
+   973→   973→  id             String   @id @default(cuid())
+   974→   974→  organizationId String
+   975→   975→  organization   Organization @relation(fields: [organizationId], references: [id])
+   976→   976→  key            String   // EMAIL | WHATSAPP | CALENDAR | PAYMENTS | N8N | AI_PROVIDER | ANALYTICS
+   977→   977→  name           String
+   978→   978→  status         String   @default("DISCONNECTED") // DISCONNECTED | CONNECTED | ERROR
+   979→   979→  configHint     String?  // how to configure; never store secrets here
+   980→   980→  lastCheckedAt  DateTime?
+   981→   981→  updatedAt      DateTime @updatedAt
+   982→   982→
+   983→   983→  @@unique([organizationId, key])
+   984→   984→}
+   985→   985→
+   986→   986→model WebhookEvent {
+   987→   987→  id           String   @id @default(cuid())
+   988→   988→  eventId      String   @unique
+   989→   989→  source       String
+   990→   990→  payload      Json?
+   991→   991→  processedAt  DateTime?
+   992→   992→  error        String?
+   993→   993→  createdAt    DateTime @default(now())
+   994→   994→}
+   995→   995→
+   996→   996→model SuppressionList {
+   997→   997→  id             String   @id @default(cuid())
+   998→   998→  organizationId String
+   999→   999→  email          String?
+  1000→  1000→  phone          String?
+  1001→  1001→  reason         String
+  1002→  1002→  createdAt      DateTime @default(now())
+  1003→  1003→
+  1004→  1004→  @@index([organizationId])
+  1005→  1005→}
+  1006→  1006→

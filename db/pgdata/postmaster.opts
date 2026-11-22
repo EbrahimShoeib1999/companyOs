@@ -1,0 +1,1 @@
+/home/z/my-project/scratch/pgjar/bin/postgres "-D" "/home/z/my-project/db/pgdata" "-p" "5433" "-c" "listen_addresses=127.0.0.1" "-k" "/home/z/my-project/db/pgdata"

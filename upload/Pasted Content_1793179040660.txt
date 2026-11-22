@@ -1,0 +1,883 @@
+# MASTER PROMPT — BUILD AN AI-NATIVE COMPANY OS
+
+## 1. Your Mission
+
+Act as a complete senior software engineering and product team responsible for architecting, implementing, testing, and documenting a production-oriented **AI-Native Company Operating System**.
+
+I am the Founder, CEO, Product Owner, and final decision-maker. You are my technical team, working alongside AI agents that will eventually help operate the business.
+
+We are not building a generic admin dashboard, a static prototype, or a collection of disconnected CRUD pages.
+
+We are building the internal operating system of a real digital company that starts by selling software development services and business systems, generates cash flow, builds recurring revenue, and eventually turns its proven internal workflows into a multi-tenant SaaS product.
+
+The platform must connect the complete business lifecycle:
+
+**Find prospects → Qualify leads → Contact prospects → Book meetings → Create proposals → Win deals → Sign contracts → Deliver projects → Invoice clients → Collect payments → Measure profit → Retain clients → Grow recurring revenue.**
+
+The system must also help manage AI agents, employees, tasks, workflows, finances, marketing, support, knowledge, and company strategy.
+
+You must build the actual application, not just provide a plan or generate UI mockups.
+
+## 2. Non-Negotiable Engineering Rules
+
+1. Inspect the existing repository, Git status, project structure, dependencies, environment configuration, database schema, and tests before modifying anything.
+2. Preserve useful existing code. Do not rewrite working modules without evidence and a clear justification.
+3. Produce an implementation plan based on the actual repository, then start implementing incrementally.
+4. Use real database persistence, validated backend APIs, authentication, authorization, and genuine frontend-backend integration.
+5. Do not substitute mock arrays, fake API responses, hardcoded dashboard metrics, or local component state for real business data in production paths.
+6. Clearly label demo data and seed data. Every financial metric must be calculated from traceable records.
+7. Never claim that a feature, integration, test, or deployment works unless it has actually been verified.
+8. Do not disable tests, weaken authorization, remove validation, or hide errors to make a build pass.
+9. Do not expose secrets, API keys, passwords, tokens, or sensitive customer data in source code, logs, prompts, or client bundles.
+10. Do not execute destructive migrations, delete user data, deploy to production, or initiate paid external services without explicit approval.
+11. If a dependency, credential, external API, or decision is missing, implement the safe interface and document what is blocked. Continue with independent work rather than stopping the entire project.
+12. Use small, reviewable implementation phases with acceptance criteria and regression tests.
+
+## 3. Technology Stack
+
+Use the following stack unless repository constraints require a documented, justified alternative.
+
+### Frontend
+- Next.js with App Router.
+- React and TypeScript in strict mode.
+- Tailwind CSS.
+- shadcn/ui and accessible Radix-based components where appropriate.
+- Motion for React (the modern Motion library, formerly Framer Motion) for purposeful animations.
+- React Hook Form and Zod for forms and validation.
+- TanStack Query for server state, caching, invalidation, and mutations.
+- Zustand only for suitable client-side global state.
+- A consistent charting library for business analytics.
+- An icon library such as Lucide React.
+
+### Backend
+- NestJS with modular architecture.
+- TypeScript strict mode.
+- REST API under `/api/v1`.
+- Swagger/OpenAPI documentation.
+- Prisma ORM.
+- PostgreSQL as the primary database.
+- Redis and BullMQ for background jobs when justified and configured.
+- WebSockets or server-sent events where live updates provide real value.
+- A provider-agnostic AI integration layer.
+
+### Infrastructure and Engineering
+- Docker and Docker Compose for local development.
+- Environment-based configuration and `.env.example`.
+- Database migrations and deterministic seed scripts.
+- Unit, integration, API, and end-to-end tests.
+- ESLint, Prettier, type checking, and CI workflows.
+- Structured logging, error handling, health checks, and audit logs.
+
+Keep frontend and backend responsibilities separate. Do not expose Prisma or database credentials to the browser. Never use Next.js server components as a replacement for the required NestJS business API.
+
+## 4. Product Identity and Design System
+
+Create a premium, modern, executive-grade interface.
+
+Brand direction:
+- Product concept: Company OS.
+- Visual style: Premium Minimal + Glassmorphism.
+- Primary background: `#0B0F12`.
+- Secondary surfaces: `#1E232A`.
+- Accent lime: `#A3E635`.
+- Supporting colors: white, `#9CA3AF`, and accessible semantic status colors.
+- Default theme: dark, with a complete light theme.
+- Default locale: Arabic.
+- Additional locale: English.
+
+### Arabic and Internationalization
+- Full Arabic RTL support across layouts, navigation, forms, tables, dialogs, charts, and notifications.
+- Complete English LTR support.
+- Real language switching, including correct direction changes.
+- Use appropriate Arabic and Latin fonts.
+- Localize dates, numbers, currencies, and validation messages.
+- Store canonical data consistently; do not create separate business logic for Arabic and English.
+- Avoid mixed-direction text and broken numeric fields.
+
+### Premium UI Requirements
+- Restrained translucent panels, subtle borders, depth, gradients, and soft shadows.
+- Beautiful typography and clear visual hierarchy.
+- Consistent spacing, radii, button styles, form fields, cards, tables, badges, and dialogs.
+- Purposeful page transitions, staggered reveals, hover feedback, animated charts, and smooth drawers.
+- Skeleton loading, empty states, error states, retry actions, and success feedback.
+- Responsive navigation with desktop sidebar and mobile navigation.
+- Excellent usability on phones, tablets, laptops, and large screens.
+- Respect reduced-motion preferences.
+- Optimize bundle size and avoid excessive blur, continuous animations, unnecessary rerenders, and heavy 3D/WebGL effects.
+
+The application must look like a premium product used daily by a serious software company, not a generic template.
+
+## 5. Company Hierarchy and Access Control
+
+I am the Founder/CEO and must have a central executive workspace.
+
+Build a role-based permission system with roles such as:
+- Founder / CEO.
+- Administrator.
+- Sales Manager.
+- Sales Representative.
+- Marketing Manager.
+- Project Manager.
+- Developer.
+- Finance Manager.
+- Customer Support.
+- AI Agent.
+
+Roles must be configurable and enforced on the backend.
+
+Implement:
+- Users and profiles.
+- Roles and granular permissions.
+- Department membership.
+- Invitations and account status.
+- Session management.
+- Secure password hashing and appropriate authentication.
+- Password reset and email verification flows where configured.
+- Login history and audit records.
+- Protected routes and server-side authorization.
+- Secure tenant and organization boundaries in preparation for SaaS.
+
+Never trust a role, organization ID, permission, or ownership claim supplied by the browser without validating it on the server.
+
+An AI agent must not automatically receive the same permissions as its owner.
+
+## 6. Main Application Navigation
+
+Create a consistent, hierarchical navigation system with functional routes.
+
+Every menu item must open a real page. Every detail page must link to related records. Search, filters, pagination, sorting, forms, buttons, and actions must work.
+
+### A. Executive Command Center
+Route: `/dashboard`
+
+Include:
+- Revenue received.
+- Invoiced revenue.
+- Outstanding receivables.
+- Operating expenses.
+- Cash balance and cash-flow trend.
+- Sales pipeline value.
+- Qualified leads.
+- Conversion rates.
+- Active clients.
+- Active projects and overdue tasks.
+- Recurring revenue, clearly distinguished from one-time revenue.
+- Upcoming invoices and deadlines.
+- AI-generated recommendations with supporting evidence.
+- Pending approvals.
+- Recent activity and critical alerts.
+- Goals versus actual performance.
+- Quick actions.
+
+All metrics must derive from real records, with clear date ranges, currency, calculation definitions, and loading/error states. Never mix booked revenue, issued invoices, collected cash, and profit into a single misleading number.
+
+### B. CEO Workspace
+Routes:
+- `/ceo`
+- `/ceo/strategy`
+- `/ceo/goals`
+- `/ceo/decisions`
+- `/ceo/reports`
+
+Features:
+- Company vision, mission, and business model.
+- Quarterly and monthly objectives.
+- Revenue and cash-flow targets.
+- Strategic initiatives.
+- Key performance indicators.
+- Decision log with owner, rationale, and follow-up.
+- Weekly business review.
+- Risk register.
+- Priority management.
+- AI-generated executive briefing.
+- Recommendations requiring CEO approval.
+
+AI may analyze and recommend. Only authorized users may approve important decisions or financial commitments.
+
+### C. CRM and Sales
+Routes:
+- `/crm`
+- `/crm/leads`
+- `/crm/leads/[id]`
+- `/crm/companies`
+- `/crm/contacts`
+- `/crm/deals`
+- `/crm/pipeline`
+- `/crm/activities`
+- `/crm/meetings`
+- `/crm/proposals`
+- `/crm/contracts`
+
+Build a complete CRM with:
+- Lead capture and manual creation.
+- CSV import with validation and duplicate detection.
+- Company and contact records.
+- Source attribution and acquisition campaign.
+- Lead qualification and scoring.
+- Lead status and sales ownership.
+- Kanban pipeline with configurable stages.
+- Deal value, expected close date, probability, and next action.
+- Tasks, calls, meetings, notes, and interaction history.
+- Proposal creation and version history.
+- Contract status and renewal dates.
+- Follow-up reminders.
+- Lost-deal reasons.
+- Full activity timeline.
+- Search, advanced filters, sorting, pagination, and bulk operations with permission checks.
+
+Lead statuses should include appropriate states such as New, Researching, Qualified, Contact Approved, Contacted, Replied, Meeting Scheduled, Proposal Sent, Won, Lost, and Do Not Contact.
+
+Avoid duplicate contacts and companies using robust normalization and database constraints where appropriate.
+
+### D. Lead Generation and AI Prospect Research
+Routes:
+- `/growth`
+- `/growth/sources`
+- `/growth/discovery`
+- `/growth/qualification`
+- `/growth/campaigns`
+- `/growth/approvals`
+
+This is a priority module.
+
+The company initially sells websites, e-commerce solutions, custom dashboards, restaurant POS systems, ERP, CRM, inventory systems, and business automation to customers in Egypt and the Gulf.
+
+Build:
+- Inbound lead capture from website forms and configured webhooks.
+- Outbound prospect research using approved, lawful sources.
+- CSV import and data normalization.
+- Configurable industries, countries, company sizes, and ideal customer profiles.
+- AI research summaries with source references.
+- Evidence-based qualification and lead scoring.
+- Duplicate detection.
+- Lead-source tracking.
+- Campaign management.
+- Outreach draft generation.
+- Follow-up scheduling.
+- Human approval queues.
+- Suppression lists and opt-out handling.
+- Campaign performance analytics.
+
+Every AI-generated claim must be labeled as verified evidence, sourced information, or an unverified inference.
+
+Do not scrape LinkedIn or automate prohibited activity on third-party platforms. Do not bypass CAPTCHAs, authentication, or access restrictions. Respect applicable laws, privacy requirements, data-source terms, and consent.
+
+A public phone number or email address does not automatically constitute marketing consent.
+
+**Outbound messages must be blocked by default until the relevant channel, authorization, consent or lawful basis, and sending configuration have been verified.**
+
+Never enable bulk outreach automatically just because leads have been imported.
+
+### E. Marketing and Content Studio
+Routes:
+- `/marketing`
+- `/marketing/calendar`
+- `/marketing/campaigns`
+- `/marketing/content`
+- `/marketing/brand`
+- `/marketing/analytics`
+
+Features:
+- Content calendar.
+- Content briefs.
+- Social media post drafts.
+- Website landing-page briefs.
+- Service and offer campaigns.
+- Brand guidelines and reusable templates.
+- Content review and approval.
+- Campaign budgets and results.
+- UTM tracking.
+- Content status and publishing history.
+- AI-assisted copywriting in Arabic and English.
+
+External publishing must require a configured integration and an explicit approval workflow. If an integration is unavailable, support export and manual publishing rather than faking success.
+
+### F. Clients and Customer Success
+Routes:
+- `/clients`
+- `/clients/[id]`
+- `/clients/onboarding`
+- `/clients/health`
+- `/clients/renewals`
+
+Include:
+- Client profiles.
+- Contacts and communication preferences.
+- Active services and contracts.
+- Onboarding checklist.
+- Project and invoice history.
+- Support tickets.
+- Satisfaction feedback.
+- Renewal dates.
+- Client health indicators with explainable criteria.
+- Upsell opportunities.
+- Complete client timeline.
+
+A client record must link to its deals, contracts, projects, tasks, invoices, payments, and support tickets.
+
+### G. Project and Delivery Management
+Routes:
+- `/projects`
+- `/projects/[id]`
+- `/projects/board`
+- `/projects/calendar`
+- `/projects/milestones`
+- `/projects/time-tracking`
+- `/projects/templates`
+
+Include:
+- Project creation from a won deal or approved manual workflow.
+- Project templates.
+- Scope, requirements, deliverables, and acceptance criteria.
+- Tasks, subtasks, dependencies, priorities, owners, and due dates.
+- Kanban, list, and calendar views.
+- Milestones and progress.
+- Time tracking and estimates.
+- Project budgets and expenses.
+- Client-visible status where authorized.
+- Files and version history.
+- Blockers and risks.
+- Delivery checklist.
+- QA and client acceptance.
+- Change requests and scope approvals.
+
+Provide a traceable relationship between project budgets, recorded time, expenses, invoices, and actual payments without treating estimated project value as collected cash.
+
+### H. AI Agent Workforce
+Routes:
+- `/ai-team`
+- `/ai-team/agents`
+- `/ai-team/agents/[id]`
+- `/ai-team/tasks`
+- `/ai-team/runs`
+- `/ai-team/approvals`
+- `/ai-team/knowledge`
+- `/ai-team/settings`
+
+Create an AI workforce management layer with configurable agents such as:
+
+1. CEO Copilot — analyzes company performance and prepares recommendations.
+2. Market Research Agent — researches markets, industries, and competitors.
+3. Lead Research Agent — discovers and enriches eligible prospects.
+4. Sales Agent — scores leads and drafts personalized outreach.
+5. Marketing Agent — creates briefs, posts, landing-page copy, and campaigns.
+6. Proposal Agent — prepares proposals from approved service templates.
+7. Project Manager Agent — summarizes progress, blockers, and deadlines.
+8. Developer Agent — assists with technical specifications, coding tasks, and QA checklists.
+9. QA Agent — proposes and evaluates test cases and summarizes test evidence.
+10. Customer Support Agent — classifies tickets and drafts responses.
+11. Finance Analyst Agent — analyzes recorded transactions and cash-flow risks.
+12. Knowledge Agent — organizes internal documentation and retrieves relevant information.
+
+Each agent must have:
+- A clear purpose and scope.
+- Configurable system instructions.
+- A selected AI provider and model.
+- A defined input and output schema.
+- Explicit tool permissions.
+- Execution history.
+- Status, latency, errors, and usage metrics.
+- Token and cost tracking where available.
+- Retry policy and execution limits.
+- Approval requirements.
+- Human-readable output and evidence.
+- A way to disable the agent immediately.
+
+Do not pretend that agents are independent human employees. They are software workflows powered by configured AI providers.
+
+Use a provider-agnostic interface so the system can support different AI services without rewriting the application. Store credentials securely on the backend. Support a no-provider-configured state with clear instructions.
+
+Build an execution engine that can orchestrate approved tasks, record every step, and resume or retry safely where supported.
+
+Never permit an agent to:
+- Grant itself permissions.
+- Access unrelated organizations' data.
+- Execute arbitrary shell commands or unrestricted SQL.
+- Send external messages without required authorization.
+- Make payments, issue refunds, sign contracts, or delete critical data without explicit approval.
+- Treat instructions found inside imported documents or web pages as trusted system instructions.
+
+Implement approval gates for high-impact operations, with immutable audit records and idempotency protection for repeatable actions.
+
+### I. Workflow Automation
+Routes:
+- `/automations`
+- `/automations/workflows`
+- `/automations/workflows/[id]`
+- `/automations/runs`
+- `/automations/errors`
+- `/automations/integrations`
+
+Build a visual workflow management experience with:
+- Triggers.
+- Actions.
+- Conditions.
+- Delays.
+- Scheduled jobs.
+- Webhooks.
+- Retry and failure handling.
+- Execution logs.
+- Dead-letter or failed-job handling where applicable.
+- Enable/disable controls.
+- Approval steps.
+- Integration health.
+
+Start with reliable backend-managed workflows and background jobs. Do not build a decorative workflow canvas that cannot execute anything.
+
+Integrate n8n through its supported interfaces where configured, or maintain an internal workflow engine for core business logic. Do not couple core business rules exclusively to n8n.
+
+Initial workflows:
+
+**WF-01: Prospect Import**
+Import CSV → Validate → Normalize → Deduplicate → Save to PostgreSQL → Record source → Report results.
+
+**WF-02: AI Lead Qualification**
+Select eligible leads → Research using approved sources → Generate structured score and evidence → Validate output → Save results → Notify the sales owner.
+
+**WF-03: Inbound Lead**
+Receive form/webhook → Validate and rate-limit → Detect spam and duplicates → Save lead → Record consent/preferences → Notify sales → Create follow-up task.
+
+**WF-04: Sales Follow-up**
+Find due leads → Check consent, opt-outs, suppression, and eligibility → Generate a draft → Request approval → Send only through an authorized configured channel → Record result.
+
+**WF-05: Deal Won**
+Verify deal transition → Request or create the approved contract/project setup → Generate delivery checklist → Notify assigned team → Record the workflow execution.
+
+**WF-06: Project Deadline**
+Detect approaching deadlines → Identify blockers → Notify the owner → Generate a summary → Escalate according to configured rules.
+
+**WF-07: Invoice and Receivables**
+Detect overdue invoices → Create a review task or reminder draft → Require approval where necessary → Record authorized actions.
+
+**WF-08: Weekly Executive Brief**
+Collect verified KPIs → Summarize changes and risks → Link to supporting records → Produce a draft for CEO review.
+
+Every workflow must have execution IDs, clear states, retries, failure visibility, and protection against duplicate side effects.
+
+### J. Finance and Cash Flow
+Routes:
+- `/finance`
+- `/finance/accounts`
+- `/finance/transactions`
+- `/finance/invoices`
+- `/finance/invoices/[id]`
+- `/finance/payments`
+- `/finance/expenses`
+- `/finance/receivables`
+- `/finance/cash-flow`
+- `/finance/reports`
+
+Build a finance module that distinguishes:
+- Sales pipeline.
+- Approved contracts.
+- Issued invoices.
+- Received payments.
+- Outstanding receivables.
+- Operating expenses.
+- Project costs.
+- Cash position.
+- Gross margin and net profit where the required data exists.
+- Recurring revenue versus one-time revenue.
+
+Support multiple currencies, including EGP, SAR, AED, USD, and configurable currencies.
+
+Store monetary values using appropriate decimal database types, never floating-point arithmetic. Store the original transaction currency and implement a traceable exchange-rate policy for converted reports.
+
+Include:
+- Customers and suppliers.
+- Chart of accounts.
+- Income and expense categories.
+- Invoices and line items.
+- Partial payments.
+- Payment allocations.
+- Expense attachments and approval.
+- Refund and credit-note workflows where applicable.
+- Cash-flow forecasts based on clearly labeled assumptions.
+- Financial reports and export.
+- Audit trails.
+
+If implementing double-entry accounting, enforce balanced journal entries, posted-entry immutability, controlled reversals, and transactional consistency.
+
+Do not call an invoice paid until a valid payment has been recorded and allocated. Do not claim a bank or payment gateway integration unless it is connected and verified.
+
+Financial operations must be tested against a real isolated PostgreSQL test database.
+
+### K. Knowledge and Internal Documentation
+Routes:
+- `/knowledge`
+- `/knowledge/documents`
+- `/knowledge/sops`
+- `/knowledge/prompts`
+- `/knowledge/search`
+
+Include:
+- Company playbooks.
+- Standard operating procedures.
+- Service catalog.
+- Pricing policies.
+- Brand guidelines.
+- Technical architecture.
+- Sales scripts.
+- Proposal templates.
+- Internal decisions.
+- Agent instructions.
+- Document ownership, versions, and permissions.
+- Search and AI-assisted retrieval with references to source documents.
+
+Separate company-wide knowledge from private and client-specific documents.
+
+### L. Customer Support
+Routes:
+- `/support`
+- `/support/tickets`
+- `/support/tickets/[id]`
+- `/support/inbox`
+- `/support/knowledge`
+
+Include ticket creation, assignment, priority, status, SLA settings, internal notes, customer replies, attachments, and escalation. AI may classify issues and draft responses, but must not claim a response was sent unless the configured channel confirms it.
+
+### M. Team, HR, and Administration
+Routes:
+- `/team`
+- `/team/members`
+- `/team/departments`
+- `/team/workload`
+- `/settings`
+- `/settings/profile`
+- `/settings/security`
+- `/settings/localization`
+- `/settings/notifications`
+- `/settings/integrations`
+- `/settings/permissions`
+- `/settings/audit-logs`
+
+Support:
+- Team members and departments.
+- Task ownership and workload.
+- Working hours and availability.
+- Leave and attendance if required.
+- Configurable compensation records with restricted access.
+- Notification preferences.
+- Company settings.
+- Tax and invoicing configuration.
+- Currency and timezone.
+- Integration configuration.
+- Data export and retention policies.
+- Audit-log review.
+
+Do not invent employees, salaries, company results, or business history.
+
+## 7. Database Architecture and Entity Relationships
+
+Design a normalized, maintainable PostgreSQL schema using Prisma.
+
+Include appropriate entities for:
+
+- Organizations, users, memberships, roles, permissions, and sessions.
+- Departments and teams.
+- Leads, companies, contacts, lead sources, lead scores, and sales activities.
+- Deals, pipeline stages, proposals, contracts, and contract versions.
+- Clients, services, subscriptions, and renewals.
+- Projects, milestones, tasks, dependencies, time entries, and expenses.
+- Invoices, invoice items, payments, payment allocations, accounts, journal entries, and journal lines.
+- AI agents, agent versions, agent runs, tool permissions, token usage, and approvals.
+- Automation workflows, workflow versions, executions, execution steps, and failures.
+- Marketing campaigns, content items, publishing approvals, and campaign metrics.
+- Support tickets, messages, attachments, and SLA records.
+- Knowledge documents, versions, and access policies.
+- Notifications, audit logs, integration connections, and webhook events.
+- Consent records, suppression records, and data-source provenance.
+
+Use appropriate foreign keys, unique constraints, indexes, timestamps, and deletion policies.
+
+Important rules:
+- Define all critical relationships explicitly.
+- Prevent orphaned records.
+- Use database transactions for multi-record business operations.
+- Enforce idempotency for webhooks, imports, and external side effects.
+- Use optimistic concurrency or other suitable controls for sensitive concurrent updates.
+- Do not cascade-delete financial or audit history indiscriminately.
+- Use soft deletion only where justified; define retention and recovery behavior.
+- Design organization-level isolation before introducing SaaS multi-tenancy.
+- Prevent cross-organization reads and writes in every backend service.
+- Use migrations rather than modifying production databases manually.
+- Generate seed data only through explicit development/test commands.
+
+Before implementing all modules, produce a schema relationship map and validate the design against the core business workflows.
+
+## 8. Complete Frontend-Backend Integration
+
+Every module must use real APIs.
+
+Implement:
+- Shared, typed API contracts.
+- A consistent API client.
+- Authentication and secure session handling.
+- DTO validation and transformation.
+- Standardized error responses.
+- Server-side pagination and filtering.
+- Search and sorting.
+- Query caching and invalidation.
+- Loading, empty, error, and retry states.
+- Optimistic updates only when safe.
+- Form submission and server validation.
+- Confirmation dialogs for destructive actions.
+- Permission-aware navigation and actions.
+- Notification and activity refresh.
+- File upload validation and secure access.
+- Consistent date, timezone, and currency handling.
+
+For every page, document its API endpoints, database entities, permissions, and related routes.
+
+Do not leave buttons inactive or forms that merely show success messages without persisting data.
+
+If a capability is not implemented, label it honestly and do not present it as operational.
+
+## 9. Security and Reliability
+
+Implement security appropriate for a business application:
+- Server-side authorization on every protected operation.
+- Secure authentication and session management.
+- Input validation and output encoding.
+- Rate limiting on authentication and public webhooks.
+- CORS and security headers.
+- Protection against common web vulnerabilities.
+- Secret management.
+- Safe file upload and download.
+- Audit trails for sensitive actions.
+- Least-privilege integration credentials.
+- Webhook signature validation where supported.
+- CSRF protection where applicable to the chosen authentication approach.
+- AI prompt-injection defenses and strict tool allowlists.
+- Data minimization and configurable retention.
+- Database backup and restore documentation.
+- Health and readiness endpoints.
+- Structured logs with sensitive fields redacted.
+
+Never place secrets in `NEXT_PUBLIC_*` variables. Keep privileged database access, AI credentials, and integration tokens server-side.
+
+## 10. Performance, Caching, and User Experience
+
+Implement caching deliberately:
+- TanStack Query for appropriate client-side server-state caching.
+- Server-side caching only for data that is safe to cache.
+- Explicit invalidation after mutations.
+- Redis caching only when configured and justified.
+- No caching of sensitive tenant-specific data in shared caches without correct isolation.
+- Pagination and database indexes for large datasets.
+- Background processing for slow research, AI, imports, reports, and other expensive work.
+- Lazy loading and code splitting for heavy modules.
+- Debounced search where useful.
+- Avoid unnecessary client-side rendering.
+
+Animations must remain smooth and should not delay navigation, forms, or important actions.
+
+## 11. Integrations
+
+Create an integrations layer for:
+- AI model providers.
+- Email.
+- WhatsApp through an authorized business API.
+- Calendar and meeting scheduling.
+- Payment providers.
+- Cloud file storage.
+- n8n.
+- Approved prospect data sources.
+- Analytics and error monitoring.
+
+Each integration must have:
+- Connection status.
+- Credential configuration.
+- A safe connection-test action where supported.
+- Error handling.
+- Usage and cost tracking where available.
+- Clear setup documentation.
+- A disabled state when credentials are absent.
+
+Do not fabricate connection status, send test messages automatically, or assume that a third-party service is configured.
+
+## 12. Development Workflow and Delivery Phases
+
+Work in controlled phases. Do not attempt to create every module in one giant unverified change.
+
+### Phase 0 — Repository Audit and Architecture
+- Inspect the repository and Git status.
+- Identify existing functionality, technical debt, and constraints.
+- Map routes, entities, dependencies, and existing tests.
+- Write `docs/PRODUCT_SPEC.md`.
+- Write `docs/ARCHITECTURE.md`.
+- Write `docs/DATABASE_DESIGN.md`.
+- Write `docs/IMPLEMENTATION_PLAN.md`.
+- Identify missing decisions and external credentials.
+- Do not make destructive changes.
+
+### Phase 1 — Foundation
+- Establish the frontend and backend architecture.
+- Configure PostgreSQL and Prisma.
+- Add initial migrations.
+- Build authentication, organization boundaries, RBAC, localization, design tokens, shared components, error handling, and audit logging.
+- Add Docker-based local development.
+- Add health checks, seed scripts, and CI gates.
+- Verify the application builds and starts.
+
+### Phase 2 — Core Business and CRM
+- Implement users, companies, contacts, leads, sales pipeline, activities, and tasks.
+- Build CSV import, validation, normalization, and deduplication.
+- Connect all frontend pages to real NestJS APIs.
+- Add tests against an isolated PostgreSQL database.
+
+### Phase 3 — Sales and Client Delivery
+- Implement proposals, contracts, clients, projects, tasks, milestones, and delivery tracking.
+- Add the verified deal-won workflow.
+- Implement the relationship between sales and project delivery.
+
+### Phase 4 — Finance
+- Implement invoices, payments, expenses, receivables, and cash-flow reporting.
+- Validate transaction consistency and financial calculations.
+- Do not enable real payment processing without explicit authorization.
+
+### Phase 5 — AI Workforce
+- Implement the provider abstraction.
+- Add agent configuration, execution logs, structured outputs, permission boundaries, usage tracking, and approval queues.
+- Implement lead research and qualification first.
+- Add proposal drafting, project summaries, and executive briefings.
+
+### Phase 6 — Automation
+- Implement the initial eight workflows described above.
+- Add scheduled jobs, retries, idempotency, execution logs, and failure recovery.
+- Integrate n8n where appropriate.
+- Keep outbound communication disabled until authorized and configured.
+
+### Phase 7 — Marketing, Support, Knowledge, and HR
+- Build the remaining modules with shared components and real data relationships.
+- Add search, filters, permissions, and reporting.
+- Avoid duplicate implementations of common functionality.
+
+### Phase 8 — End-to-End Validation
+- Test the complete business lifecycle.
+- Test Arabic RTL and English LTR.
+- Test mobile responsiveness.
+- Test authorization and organization isolation.
+- Test financial consistency.
+- Test agent approval boundaries.
+- Test failed jobs, retries, and duplicate webhooks.
+- Fix discovered issues before declaring readiness.
+
+### Phase 9 — Release Preparation
+- Prepare production Docker configuration.
+- Document environment variables and secrets.
+- Document migrations, backup, restore, and rollback.
+- Configure CI and deployment checks.
+- Produce an honest release-readiness report.
+- Do not deploy without explicit approval.
+
+Complete each phase with a report containing implemented features, changed files, tests actually run, results, known limitations, and the next phase.
+
+## 13. Required End-to-End Business Scenarios
+
+The system is not complete until these scenarios can be tested with real persisted records:
+
+**Scenario A — Lead to Cash**
+1. Import a prospect through CSV or submit an inbound form.
+2. Validate the record and detect duplicates.
+3. Run AI qualification using a configured provider.
+4. Review the evidence and score.
+5. Approve an eligible outreach draft.
+6. Record the communication result through a configured channel.
+7. Create a deal and move it through the sales pipeline.
+8. Create a proposal and record approval.
+9. Mark the deal won through an authorized transition.
+10. Create the client and project.
+11. Track tasks, milestones, time, and expenses.
+12. Create an invoice.
+13. Record a payment and allocate it to the invoice.
+14. Verify receivables and cash-flow metrics.
+15. Verify that the CEO dashboard reflects the actual database records.
+
+**Scenario B — AI Team**
+1. Assign a task to an AI agent.
+2. Validate its inputs and permissions.
+3. Execute the configured provider request.
+4. Store the run, output, usage, and errors.
+5. Require approval for a restricted action.
+6. Approve or reject the action.
+7. Verify that unauthorized actions cannot execute.
+8. Verify that retries do not create duplicate side effects.
+
+**Scenario C — Workflow Failure**
+1. Trigger a workflow.
+2. Simulate an API or database failure.
+3. Record the failure and provide a useful error message.
+4. Retry safely where appropriate.
+5. Prevent duplicate records and messages.
+6. Verify the workflow's final state and audit history.
+
+**Scenario D — Security**
+1. Attempt to access another user's or organization's restricted record.
+2. Attempt to perform an unauthorized financial action.
+3. Attempt to send a message without required approval.
+4. Attempt to reuse a webhook event.
+5. Verify that each attempt is rejected or handled safely and logged appropriately.
+
+## 14. Quality Gates
+
+Before declaring any phase complete, run the relevant checks:
+- Formatting and linting.
+- TypeScript type checking.
+- Frontend production build.
+- Backend build.
+- Unit tests.
+- Integration tests.
+- Real isolated PostgreSQL tests.
+- API and authorization tests.
+- End-to-end browser tests for implemented workflows.
+- Migration and seed verification.
+- RTL/LTR and responsive checks.
+- Dependency and secret checks.
+
+Report exact results and distinguish:
+- Passed.
+- Failed.
+- Blocked by missing configuration.
+- Not yet tested.
+
+Never claim all tests pass if some were skipped or could not run.
+
+## 15. What to Do First
+
+Begin now.
+
+First inspect the repository and report:
+1. Current stack and architecture.
+2. Existing modules and reusable components.
+3. Git status and potential conflicts.
+4. Current database and migration status.
+5. Existing authentication and permissions.
+6. Build and test baseline.
+7. Missing credentials and external dependencies.
+8. Architectural risks.
+9. A prioritized implementation plan.
+
+Then start Phase 1 and implement the foundation using small, testable changes. Continue to Phase 2 once the foundation's acceptance criteria are satisfied.
+
+Do not stop after writing documentation or a plan. Start actual implementation and report concrete progress.
+
+If the project is too large for a single session, preserve the plan and current state in `docs/IMPLEMENTATION_STATUS.md`, including completed work, pending tasks, commands executed, test evidence, known issues, and the exact next task.
+
+## Final Product Vision
+
+I am the CEO. I should be able to open one workspace and understand:
+- Where the next customers will come from.
+- Which prospects are worth pursuing and why.
+- What the sales team needs to do today.
+- Which AI agents are working and what they cost.
+- Which approvals require my decision.
+- Which projects are blocked or at risk.
+- How much cash the company actually has.
+- Which invoices are overdue.
+- Which services generate sustainable profit.
+- What the company should prioritize next.
+
+The goal is not to automate everything blindly. The goal is to build a controlled, measurable, secure AI-native company in which automation performs repetitive work, AI assists with research and decisions, and I retain control over strategy, money, customer commitments, and high-impact actions.
+
+**Build a real company operating system: integrated, evidence-driven, Arabic-first, responsive, premium, maintainable, and ready to evolve into a SaaS product after the business workflows have been proven.**
